@@ -36,7 +36,9 @@ class SnapshottablePluginComponentRegistrar : CompilerPluginRegistrar() {
                 ),
             )
             registerIrExtensionCompat(
-                SnapshottableIrGenerationExtension(),
+                SnapshottableIrGenerationExtension(
+                    compatContext = compatContext,
+                ),
             )
         }
     }

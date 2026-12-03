@@ -250,12 +250,20 @@ FILE fqName:foo.bar fileName:/collections.kt
             CALL 'public final fun <get-map> (): kotlin.collections.Map<kotlin.String, kotlin.Int> declared in foo.bar.CollectionState.SnapshotMutable' type=kotlin.collections.Map<kotlin.String, kotlin.Int> origin=null
               ARG <this>: GET_VAR '<this>: foo.bar.CollectionState.SnapshotMutable declared in foo.bar.CollectionState.SnapshotMutable.update' type=foo.bar.CollectionState.SnapshotMutable origin=null
         BLOCK_BODY
-          CALL 'public final fun <set-list> (<set-?>: kotlin.collections.List<kotlin.String>): kotlin.Unit declared in foo.bar.CollectionState.SnapshotMutable' type=kotlin.Unit origin=null
-            ARG <this>: GET_VAR '<this>: foo.bar.CollectionState.SnapshotMutable declared in foo.bar.CollectionState.SnapshotMutable.update' type=foo.bar.CollectionState.SnapshotMutable origin=null
-            ARG <set-?>: GET_VAR 'list: kotlin.collections.List<kotlin.String> declared in foo.bar.CollectionState.SnapshotMutable.update' type=kotlin.collections.List<kotlin.String> origin=null
-          CALL 'public final fun <set-map> (<set-?>: kotlin.collections.Map<kotlin.String, kotlin.Int>): kotlin.Unit declared in foo.bar.CollectionState.SnapshotMutable' type=kotlin.Unit origin=null
-            ARG <this>: GET_VAR '<this>: foo.bar.CollectionState.SnapshotMutable declared in foo.bar.CollectionState.SnapshotMutable.update' type=foo.bar.CollectionState.SnapshotMutable origin=null
-            ARG <set-?>: GET_VAR 'map: kotlin.collections.Map<kotlin.String, kotlin.Int> declared in foo.bar.CollectionState.SnapshotMutable.update' type=kotlin.collections.Map<kotlin.String, kotlin.Int> origin=null
+          CALL 'public final fun withMutableSnapshot <R> (block: kotlin.Function0<R of androidx.compose.runtime.snapshots.Snapshot.Companion.withMutableSnapshot>): R of androidx.compose.runtime.snapshots.Snapshot.Companion.withMutableSnapshot declared in androidx.compose.runtime.snapshots.Snapshot.Companion' type=kotlin.Unit origin=null
+            TYPE_ARG R: kotlin.Unit
+            ARG <this>: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=androidx.compose.runtime.snapshots.Snapshot.Companion
+            ARG block: FUN_EXPR type=kotlin.Function0<kotlin.Unit> origin=LAMBDA
+              FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.Unit
+                BLOCK_BODY
+                  CALL 'public final fun <set-list> (<set-?>: kotlin.collections.List<kotlin.String>): kotlin.Unit declared in foo.bar.CollectionState.SnapshotMutable' type=kotlin.Unit origin=null
+                    ARG <this>: GET_VAR '<this>: foo.bar.CollectionState.SnapshotMutable declared in foo.bar.CollectionState.SnapshotMutable.update' type=foo.bar.CollectionState.SnapshotMutable origin=null
+                    ARG <set-?>: GET_VAR 'list: kotlin.collections.List<kotlin.String> declared in foo.bar.CollectionState.SnapshotMutable.update' type=kotlin.collections.List<kotlin.String> origin=null
+                  CALL 'public final fun <set-map> (<set-?>: kotlin.collections.Map<kotlin.String, kotlin.Int>): kotlin.Unit declared in foo.bar.CollectionState.SnapshotMutable' type=kotlin.Unit origin=null
+                    ARG <this>: GET_VAR '<this>: foo.bar.CollectionState.SnapshotMutable declared in foo.bar.CollectionState.SnapshotMutable.update' type=foo.bar.CollectionState.SnapshotMutable origin=null
+                    ARG <set-?>: GET_VAR 'map: kotlin.collections.Map<kotlin.String, kotlin.Int> declared in foo.bar.CollectionState.SnapshotMutable.update' type=kotlin.collections.Map<kotlin.String, kotlin.Int> origin=null
+                  RETURN type=kotlin.Nothing from='local final fun <anonymous> (): kotlin.Unit declared in foo.bar.CollectionState.SnapshotMutable.update'
+                    GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Unit modality:FINAL visibility:public superTypes:[kotlin.Any]' type=kotlin.Unit
           RETURN type=kotlin.Nothing from='public final fun update (list: kotlin.collections.List<kotlin.String>, map: kotlin.collections.Map<kotlin.String, kotlin.Int>): foo.bar.CollectionState.SnapshotMutable declared in foo.bar.CollectionState.SnapshotMutable'
             GET_VAR '<this>: foo.bar.CollectionState.SnapshotMutable declared in foo.bar.CollectionState.SnapshotMutable.update' type=foo.bar.CollectionState.SnapshotMutable origin=null
       PROPERTY GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.SnapshotMutable] name:list visibility:public modality:FINAL [var]

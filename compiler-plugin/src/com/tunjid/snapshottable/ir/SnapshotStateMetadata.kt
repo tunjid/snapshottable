@@ -1,5 +1,6 @@
 package com.tunjid.snapshottable.ir
 
+import com.tunjid.snapshottable.fir.companion
 import org.jetbrains.kotlin.backend.common.extensions.IrPluginContext
 import org.jetbrains.kotlin.ir.symbols.IrClassSymbol
 import org.jetbrains.kotlin.ir.symbols.IrPropertySymbol
@@ -25,6 +26,8 @@ data class SnapshotStateMetadata(
 )
 
 private val SnapshotStatePackageName = FqName(fqName = "androidx.compose.runtime")
+private val SnapshotsPackageName = FqName(fqName = "androidx.compose.runtime.snapshots")
+private val WithMutableSnapshot = Name.identifier("withMutableSnapshot")
 
 private val SnapshotMutableStateFactory = Name.identifier("mutableStateOf")
 private val SnapshotMutableState = Name.identifier("MutableState")
@@ -45,6 +48,11 @@ private val SnapshotLongStateValue = Name.identifier("longValue")
 private val SnapshotMutableDoubleStateFactory = Name.identifier("mutableDoubleStateOf")
 private val SnapshotMutableDoubleState = Name.identifier("MutableDoubleState")
 private val SnapshotDoubleStateValue = Name.identifier("doubleValue")
+
+private val SnapshotCompanionClassId = ClassId(
+    packageFqName = SnapshotsPackageName,
+    topLevelName = Name.identifier("Snapshot"),
+).companion
 
 fun IrPluginContext.snapshotStateMetadata(
     backingType: IrType,
@@ -131,6 +139,19 @@ fun IrPluginContext.snapshotStateMetadata(
         )
     }
 }
+
+internal fun IrPluginContext.snapshotCompanionClass(): IrClassSymbol =
+    referenceClass(SnapshotCompanionClassId)
+        ?: error("Compose Snapshot class not found in classpath.")
+
+internal fun IrPluginContext.withMutableSnapshotFunction(): IrSimpleFunctionSymbol =
+    referenceFunctions(
+        CallableId(
+            classId = SnapshotCompanionClassId,
+            callableName = WithMutableSnapshot,
+        ),
+    ).singleOrNull()
+        ?: error("Snapshot.withMutableSnapshot not found in classpath.")
 
 private fun IrPluginContext.snapshotStateFactory(
     stateFactoryMethodName: Name,

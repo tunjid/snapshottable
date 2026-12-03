@@ -34,6 +34,7 @@ import org.jetbrains.kotlin.fir.symbols.impl.FirRegularClassSymbol
 import org.jetbrains.kotlin.fir.types.ConeKotlinType
 import org.jetbrains.kotlin.fir.types.FirResolvedTypeRef
 import org.jetbrains.kotlin.fir.types.FirTypeRef
+import org.jetbrains.kotlin.ir.declarations.IrDeclarationOrigin
 import org.jetbrains.kotlin.name.Name
 
 public open class CompatContextImpl : CompatContext {
@@ -142,6 +143,10 @@ public open class CompatContextImpl : CompatContext {
         visibility = visibility,
         modality = modality,
     )
+
+    // Compiled against kotlin-compiler:2.3.0, where the getter returns IrDeclarationOriginImpl.
+    override val localFunctionForLambdaOrigin: IrDeclarationOrigin
+        get() = IrDeclarationOrigin.LOCAL_FUNCTION_FOR_LAMBDA
 
     public class Factory : CompatContext.Factory {
         override val minVersion: String = "2.3.0"

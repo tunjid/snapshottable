@@ -1,0 +1,495 @@
+FILE fqName:foo.bar fileName:/atomic_update.kt
+  CLASS INTERFACE name:Counter modality:ABSTRACT visibility:public superTypes:[kotlin.Any]
+    annotations:
+      Snapshottable
+    thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:foo.bar.Counter
+    CLASS CLASS name:Immutable modality:FINAL visibility:public [data] superTypes:[foo.bar.Counter]
+      annotations:
+        SnapshotSpec
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:foo.bar.Counter.Immutable
+      PROPERTY name:name visibility:public modality:FINAL [val]
+        overridden:
+          public abstract name: kotlin.String declared in foo.bar.Counter
+        FIELD PROPERTY_BACKING_FIELD name:name type:kotlin.String visibility:private [final]
+          EXPRESSION_BODY
+            GET_VAR 'name: kotlin.String declared in foo.bar.Counter.Immutable.<init>' type=kotlin.String origin=INITIALIZE_PROPERTY_FROM_PARAMETER
+        FUN DEFAULT_PROPERTY_ACCESSOR name:<get-name> visibility:public modality:FINAL returnType:kotlin.String
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Counter.Immutable
+          correspondingProperty: PROPERTY name:name visibility:public modality:FINAL [val]
+          overridden:
+            public abstract fun <get-name> (): kotlin.String declared in foo.bar.Counter
+          BLOCK_BODY
+            RETURN type=kotlin.Nothing from='public final fun <get-name> (): kotlin.String declared in foo.bar.Counter.Immutable'
+              GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:name type:kotlin.String visibility:private [final]' type=kotlin.String origin=null
+                receiver: GET_VAR '<this>: foo.bar.Counter.Immutable declared in foo.bar.Counter.Immutable.<get-name>' type=foo.bar.Counter.Immutable origin=null
+      PROPERTY name:count visibility:public modality:FINAL [val]
+        overridden:
+          public abstract count: kotlin.Int declared in foo.bar.Counter
+        FIELD PROPERTY_BACKING_FIELD name:count type:kotlin.Int visibility:private [final]
+          EXPRESSION_BODY
+            GET_VAR 'count: kotlin.Int declared in foo.bar.Counter.Immutable.<init>' type=kotlin.Int origin=INITIALIZE_PROPERTY_FROM_PARAMETER
+        FUN DEFAULT_PROPERTY_ACCESSOR name:<get-count> visibility:public modality:FINAL returnType:kotlin.Int
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Counter.Immutable
+          correspondingProperty: PROPERTY name:count visibility:public modality:FINAL [val]
+          overridden:
+            public abstract fun <get-count> (): kotlin.Int declared in foo.bar.Counter
+          BLOCK_BODY
+            RETURN type=kotlin.Nothing from='public final fun <get-count> (): kotlin.Int declared in foo.bar.Counter.Immutable'
+              GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:count type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+                receiver: GET_VAR '<this>: foo.bar.Counter.Immutable declared in foo.bar.Counter.Immutable.<get-count>' type=foo.bar.Counter.Immutable origin=null
+      CONSTRUCTOR visibility:public returnType:foo.bar.Counter.Immutable [primary]
+        VALUE_PARAMETER kind:Regular name:name index:0 type:kotlin.String
+          EXPRESSION_BODY
+            CONST String type=kotlin.String value="initial"
+        VALUE_PARAMETER kind:Regular name:count index:1 type:kotlin.Int
+          EXPRESSION_BODY
+            CONST Int type=kotlin.Int value=0
+        BLOCK_BODY
+          DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS CLASS name:Immutable modality:FINAL visibility:public [data] superTypes:[foo.bar.Counter]' type=kotlin.Unit
+      FUN GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.Spec] name:toSnapshotMutable visibility:public modality:FINAL returnType:foo.bar.Counter.SnapshotMutable
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Counter.Immutable
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun toSnapshotMutable (): foo.bar.Counter.SnapshotMutable declared in foo.bar.Counter.Immutable'
+            CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, count: kotlin.Int) declared in foo.bar.Counter.SnapshotMutable' type=foo.bar.Counter.SnapshotMutable origin=null
+              ARG name: GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:name type:kotlin.String visibility:private [final]' type=kotlin.String origin=null
+                receiver: GET_VAR '<this>: foo.bar.Counter.Immutable declared in foo.bar.Counter.Immutable.toSnapshotMutable' type=foo.bar.Counter.Immutable origin=null
+              ARG count: GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:count type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+                receiver: GET_VAR '<this>: foo.bar.Counter.Immutable declared in foo.bar.Counter.Immutable.toSnapshotMutable' type=foo.bar.Counter.Immutable origin=null
+      FUN GENERATED_DATA_CLASS_MEMBER name:component1 visibility:public modality:FINAL returnType:kotlin.String [operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Counter.Immutable
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun component1 (): kotlin.String declared in foo.bar.Counter.Immutable'
+            GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:name type:kotlin.String visibility:private [final]' type=kotlin.String origin=null
+              receiver: GET_VAR '<this>: foo.bar.Counter.Immutable declared in foo.bar.Counter.Immutable.component1' type=foo.bar.Counter.Immutable origin=null
+      FUN GENERATED_DATA_CLASS_MEMBER name:component2 visibility:public modality:FINAL returnType:kotlin.Int [operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Counter.Immutable
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun component2 (): kotlin.Int declared in foo.bar.Counter.Immutable'
+            GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:count type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+              receiver: GET_VAR '<this>: foo.bar.Counter.Immutable declared in foo.bar.Counter.Immutable.component2' type=foo.bar.Counter.Immutable origin=null
+      FUN GENERATED_DATA_CLASS_MEMBER name:copy visibility:public modality:FINAL returnType:foo.bar.Counter.Immutable
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Counter.Immutable
+        VALUE_PARAMETER kind:Regular name:name index:1 type:kotlin.String
+          EXPRESSION_BODY
+            GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:name type:kotlin.String visibility:private [final]' type=kotlin.String origin=null
+              receiver: GET_VAR '<this>: foo.bar.Counter.Immutable declared in foo.bar.Counter.Immutable.copy' type=foo.bar.Counter.Immutable origin=null
+        VALUE_PARAMETER kind:Regular name:count index:2 type:kotlin.Int
+          EXPRESSION_BODY
+            GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:count type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+              receiver: GET_VAR '<this>: foo.bar.Counter.Immutable declared in foo.bar.Counter.Immutable.copy' type=foo.bar.Counter.Immutable origin=null
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun copy (name: kotlin.String, count: kotlin.Int): foo.bar.Counter.Immutable declared in foo.bar.Counter.Immutable'
+            CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, count: kotlin.Int) declared in foo.bar.Counter.Immutable' type=foo.bar.Counter.Immutable origin=null
+              ARG name: GET_VAR 'name: kotlin.String declared in foo.bar.Counter.Immutable.copy' type=kotlin.String origin=null
+              ARG count: GET_VAR 'count: kotlin.Int declared in foo.bar.Counter.Immutable.copy' type=kotlin.Int origin=null
+      FUN GENERATED_DATA_CLASS_MEMBER name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Counter.Immutable
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in foo.bar.Counter
+        BLOCK_BODY
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: CALL 'public final fun EQEQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQEQ
+                ARG arg0: GET_VAR '<this>: foo.bar.Counter.Immutable declared in foo.bar.Counter.Immutable.equals' type=foo.bar.Counter.Immutable origin=null
+                ARG arg1: GET_VAR 'other: kotlin.Any? declared in foo.bar.Counter.Immutable.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in foo.bar.Counter.Immutable'
+                CONST Boolean type=kotlin.Boolean value=true
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: TYPE_OP type=kotlin.Boolean origin=NOT_INSTANCEOF typeOperand=foo.bar.Counter.Immutable
+                GET_VAR 'other: kotlin.Any? declared in foo.bar.Counter.Immutable.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in foo.bar.Counter.Immutable'
+                CONST Boolean type=kotlin.Boolean value=false
+          VAR IR_TEMPORARY_VARIABLE name:tmp_0 type:foo.bar.Counter.Immutable [val]
+            TYPE_OP type=foo.bar.Counter.Immutable origin=IMPLICIT_CAST typeOperand=foo.bar.Counter.Immutable
+              GET_VAR 'other: kotlin.Any? declared in foo.bar.Counter.Immutable.equals' type=kotlin.Any? origin=null
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+                ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+                  ARG arg0: GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:name type:kotlin.String visibility:private [final]' type=kotlin.String origin=null
+                    receiver: GET_VAR '<this>: foo.bar.Counter.Immutable declared in foo.bar.Counter.Immutable.equals' type=foo.bar.Counter.Immutable origin=null
+                  ARG arg1: GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:name type:kotlin.String visibility:private [final]' type=kotlin.String origin=null
+                    receiver: GET_VAR 'val tmp_0: foo.bar.Counter.Immutable declared in foo.bar.Counter.Immutable.equals' type=foo.bar.Counter.Immutable origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in foo.bar.Counter.Immutable'
+                CONST Boolean type=kotlin.Boolean value=false
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+                ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+                  ARG arg0: GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:count type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+                    receiver: GET_VAR '<this>: foo.bar.Counter.Immutable declared in foo.bar.Counter.Immutable.equals' type=foo.bar.Counter.Immutable origin=null
+                  ARG arg1: GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:count type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+                    receiver: GET_VAR 'val tmp_0: foo.bar.Counter.Immutable declared in foo.bar.Counter.Immutable.equals' type=foo.bar.Counter.Immutable origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in foo.bar.Counter.Immutable'
+                CONST Boolean type=kotlin.Boolean value=false
+          RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in foo.bar.Counter.Immutable'
+            CONST Boolean type=kotlin.Boolean value=true
+      FUN GENERATED_DATA_CLASS_MEMBER name:hashCode visibility:public modality:OPEN returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Counter.Immutable
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in foo.bar.Counter
+        BLOCK_BODY
+          VAR name:result type:kotlin.Int [var]
+            CALL 'public open fun hashCode (): kotlin.Int declared in kotlin.String' type=kotlin.Int origin=null
+              ARG <this>: GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:name type:kotlin.String visibility:private [final]' type=kotlin.String origin=null
+                receiver: GET_VAR '<this>: foo.bar.Counter.Immutable declared in foo.bar.Counter.Immutable.hashCode' type=foo.bar.Counter.Immutable origin=null
+          SET_VAR 'var result: kotlin.Int declared in foo.bar.Counter.Immutable.hashCode' type=kotlin.Unit origin=EQ
+            CALL 'public final fun plus (other: kotlin.Int): kotlin.Int declared in kotlin.Int' type=kotlin.Int origin=null
+              ARG <this>: CALL 'public final fun times (other: kotlin.Int): kotlin.Int declared in kotlin.Int' type=kotlin.Int origin=null
+                ARG <this>: GET_VAR 'var result: kotlin.Int declared in foo.bar.Counter.Immutable.hashCode' type=kotlin.Int origin=null
+                ARG other: CONST Int type=kotlin.Int value=31
+              ARG other: CALL 'public open fun hashCode (): kotlin.Int declared in kotlin.Int' type=kotlin.Int origin=null
+                ARG <this>: GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:count type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+                  receiver: GET_VAR '<this>: foo.bar.Counter.Immutable declared in foo.bar.Counter.Immutable.hashCode' type=foo.bar.Counter.Immutable origin=null
+          RETURN type=kotlin.Nothing from='public open fun hashCode (): kotlin.Int declared in foo.bar.Counter.Immutable'
+            GET_VAR 'var result: kotlin.Int declared in foo.bar.Counter.Immutable.hashCode' type=kotlin.Int origin=null
+      FUN GENERATED_DATA_CLASS_MEMBER name:toString visibility:public modality:OPEN returnType:kotlin.String
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Counter.Immutable
+        overridden:
+          public open fun toString (): kotlin.String declared in foo.bar.Counter
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun toString (): kotlin.String declared in foo.bar.Counter.Immutable'
+            STRING_CONCATENATION type=kotlin.String
+              CONST String type=kotlin.String value="Immutable("
+              CONST String type=kotlin.String value="name="
+              GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:name type:kotlin.String visibility:private [final]' type=kotlin.String origin=null
+                receiver: GET_VAR '<this>: foo.bar.Counter.Immutable declared in foo.bar.Counter.Immutable.toString' type=foo.bar.Counter.Immutable origin=null
+              CONST String type=kotlin.String value=", "
+              CONST String type=kotlin.String value="count="
+              GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:count type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+                receiver: GET_VAR '<this>: foo.bar.Counter.Immutable declared in foo.bar.Counter.Immutable.toString' type=foo.bar.Counter.Immutable origin=null
+              CONST String type=kotlin.String value=")"
+    CLASS GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.MutableInterface] INTERFACE name:Mutable modality:ABSTRACT visibility:public superTypes:[foo.bar.Counter]
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:foo.bar.Counter.Mutable
+      FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in foo.bar.Counter
+      FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in foo.bar.Counter
+      FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        overridden:
+          public open fun toString (): kotlin.String declared in foo.bar.Counter
+      PROPERTY GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.Default] name:count visibility:public modality:ABSTRACT [var]
+        overridden:
+          public abstract count: kotlin.Int declared in foo.bar.Counter
+        FUN DEFAULT_PROPERTY_ACCESSOR name:<get-count> visibility:public modality:ABSTRACT returnType:kotlin.Int
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Counter.Mutable
+          correspondingProperty: PROPERTY GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.Default] name:count visibility:public modality:ABSTRACT [var]
+          overridden:
+            public abstract fun <get-count> (): kotlin.Int declared in foo.bar.Counter
+        FUN DEFAULT_PROPERTY_ACCESSOR name:<set-count> visibility:public modality:ABSTRACT returnType:kotlin.Unit
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Counter.Mutable
+          VALUE_PARAMETER kind:Regular name:<set-?> index:1 type:kotlin.Int
+          correspondingProperty: PROPERTY GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.Default] name:count visibility:public modality:ABSTRACT [var]
+      PROPERTY GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.Default] name:name visibility:public modality:ABSTRACT [var]
+        overridden:
+          public abstract name: kotlin.String declared in foo.bar.Counter
+        FUN DEFAULT_PROPERTY_ACCESSOR name:<get-name> visibility:public modality:ABSTRACT returnType:kotlin.String
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Counter.Mutable
+          correspondingProperty: PROPERTY GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.Default] name:name visibility:public modality:ABSTRACT [var]
+          overridden:
+            public abstract fun <get-name> (): kotlin.String declared in foo.bar.Counter
+        FUN DEFAULT_PROPERTY_ACCESSOR name:<set-name> visibility:public modality:ABSTRACT returnType:kotlin.Unit
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Counter.Mutable
+          VALUE_PARAMETER kind:Regular name:<set-?> index:1 type:kotlin.String
+          correspondingProperty: PROPERTY GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.Default] name:name visibility:public modality:ABSTRACT [var]
+    CLASS GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.SnapshotMutable] CLASS name:SnapshotMutable modality:FINAL visibility:public superTypes:[foo.bar.Counter.Mutable]
+      annotations:
+        Stable
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:foo.bar.Counter.SnapshotMutable
+      FIELD GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.Default] name:name$SnapshottableHolder type:androidx.compose.runtime.MutableState<kotlin.String> visibility:private [final]
+        EXPRESSION_BODY
+          CALL 'public final fun mutableStateOf <T> (value: T of androidx.compose.runtime.mutableStateOf, policy: androidx.compose.runtime.SnapshotMutationPolicy<T of androidx.compose.runtime.mutableStateOf>): androidx.compose.runtime.MutableState<T of androidx.compose.runtime.mutableStateOf> declared in androidx.compose.runtime' type=androidx.compose.runtime.MutableState<kotlin.String> origin=null
+            TYPE_ARG T: kotlin.String
+            ARG value: GET_VAR 'name: kotlin.String declared in foo.bar.Counter.SnapshotMutable.<init>' type=kotlin.String origin=null
+      FIELD GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.Default] name:count$SnapshottableHolder type:androidx.compose.runtime.MutableIntState visibility:private [final]
+        EXPRESSION_BODY
+          CALL 'public final fun mutableIntStateOf (value: kotlin.Int): androidx.compose.runtime.MutableIntState declared in androidx.compose.runtime' type=androidx.compose.runtime.MutableIntState origin=null
+            ARG value: GET_VAR 'count: kotlin.Int declared in foo.bar.Counter.SnapshotMutable.<init>' type=kotlin.Int origin=null
+      CONSTRUCTOR GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.SnapshotMutable] visibility:public returnType:foo.bar.Counter.SnapshotMutable [primary]
+        VALUE_PARAMETER GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.SnapshotMutable] kind:Regular name:name index:0 type:kotlin.String
+        VALUE_PARAMETER GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.SnapshotMutable] kind:Regular name:count index:1 type:kotlin.Int
+        BLOCK_BODY
+          DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.SnapshotMutable] CLASS name:SnapshotMutable modality:FINAL visibility:public superTypes:[foo.bar.Counter.Mutable]' type=foo.bar.Counter.SnapshotMutable
+      FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in foo.bar.Counter.Mutable
+      FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in foo.bar.Counter.Mutable
+      FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        overridden:
+          public open fun toString (): kotlin.String declared in foo.bar.Counter.Mutable
+      FUN GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.SnapshotMutable] name:toSnapshotSpec visibility:public modality:FINAL returnType:foo.bar.Counter.Immutable
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Counter.SnapshotMutable
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun toSnapshotSpec (): foo.bar.Counter.Immutable declared in foo.bar.Counter.SnapshotMutable'
+            CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, count: kotlin.Int) declared in foo.bar.Counter.Immutable' type=foo.bar.Counter.Immutable origin=null
+              ARG name: CALL 'public final fun <get-name> (): kotlin.String declared in foo.bar.Counter.SnapshotMutable' type=kotlin.String origin=null
+                ARG <this>: GET_VAR '<this>: foo.bar.Counter.SnapshotMutable declared in foo.bar.Counter.SnapshotMutable.toSnapshotSpec' type=foo.bar.Counter.SnapshotMutable origin=null
+              ARG count: CALL 'public final fun <get-count> (): kotlin.Int declared in foo.bar.Counter.SnapshotMutable' type=kotlin.Int origin=null
+                ARG <this>: GET_VAR '<this>: foo.bar.Counter.SnapshotMutable declared in foo.bar.Counter.SnapshotMutable.toSnapshotSpec' type=foo.bar.Counter.SnapshotMutable origin=null
+      FUN GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.SnapshotMutable] name:update visibility:public modality:FINAL returnType:foo.bar.Counter.SnapshotMutable
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Counter.SnapshotMutable
+        VALUE_PARAMETER GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.SnapshotMutable] kind:Regular name:name index:1 type:kotlin.String
+          EXPRESSION_BODY
+            CALL 'public final fun <get-name> (): kotlin.String declared in foo.bar.Counter.SnapshotMutable' type=kotlin.String origin=null
+              ARG <this>: GET_VAR '<this>: foo.bar.Counter.SnapshotMutable declared in foo.bar.Counter.SnapshotMutable.update' type=foo.bar.Counter.SnapshotMutable origin=null
+        VALUE_PARAMETER GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.SnapshotMutable] kind:Regular name:count index:2 type:kotlin.Int
+          EXPRESSION_BODY
+            CALL 'public final fun <get-count> (): kotlin.Int declared in foo.bar.Counter.SnapshotMutable' type=kotlin.Int origin=null
+              ARG <this>: GET_VAR '<this>: foo.bar.Counter.SnapshotMutable declared in foo.bar.Counter.SnapshotMutable.update' type=foo.bar.Counter.SnapshotMutable origin=null
+        BLOCK_BODY
+          CALL 'public final fun withMutableSnapshot <R> (block: kotlin.Function0<R of androidx.compose.runtime.snapshots.Snapshot.Companion.withMutableSnapshot>): R of androidx.compose.runtime.snapshots.Snapshot.Companion.withMutableSnapshot declared in androidx.compose.runtime.snapshots.Snapshot.Companion' type=kotlin.Unit origin=null
+            TYPE_ARG R: kotlin.Unit
+            ARG <this>: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=androidx.compose.runtime.snapshots.Snapshot.Companion
+            ARG block: FUN_EXPR type=kotlin.Function0<kotlin.Unit> origin=LAMBDA
+              FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.Unit
+                BLOCK_BODY
+                  CALL 'public final fun <set-name> (<set-?>: kotlin.String): kotlin.Unit declared in foo.bar.Counter.SnapshotMutable' type=kotlin.Unit origin=null
+                    ARG <this>: GET_VAR '<this>: foo.bar.Counter.SnapshotMutable declared in foo.bar.Counter.SnapshotMutable.update' type=foo.bar.Counter.SnapshotMutable origin=null
+                    ARG <set-?>: GET_VAR 'name: kotlin.String declared in foo.bar.Counter.SnapshotMutable.update' type=kotlin.String origin=null
+                  CALL 'public final fun <set-count> (<set-?>: kotlin.Int): kotlin.Unit declared in foo.bar.Counter.SnapshotMutable' type=kotlin.Unit origin=null
+                    ARG <this>: GET_VAR '<this>: foo.bar.Counter.SnapshotMutable declared in foo.bar.Counter.SnapshotMutable.update' type=foo.bar.Counter.SnapshotMutable origin=null
+                    ARG <set-?>: GET_VAR 'count: kotlin.Int declared in foo.bar.Counter.SnapshotMutable.update' type=kotlin.Int origin=null
+                  RETURN type=kotlin.Nothing from='local final fun <anonymous> (): kotlin.Unit declared in foo.bar.Counter.SnapshotMutable.update'
+                    GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Unit modality:FINAL visibility:public superTypes:[kotlin.Any]' type=kotlin.Unit
+          RETURN type=kotlin.Nothing from='public final fun update (name: kotlin.String, count: kotlin.Int): foo.bar.Counter.SnapshotMutable declared in foo.bar.Counter.SnapshotMutable'
+            GET_VAR '<this>: foo.bar.Counter.SnapshotMutable declared in foo.bar.Counter.SnapshotMutable.update' type=foo.bar.Counter.SnapshotMutable origin=null
+      PROPERTY GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.SnapshotMutable] name:count visibility:public modality:FINAL [var]
+        overridden:
+          public abstract count: kotlin.Int declared in foo.bar.Counter.Mutable
+        FUN GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.Default] name:<get-count> visibility:public modality:FINAL returnType:kotlin.Int
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Counter.SnapshotMutable
+          correspondingProperty: PROPERTY GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.SnapshotMutable] name:count visibility:public modality:FINAL [var]
+          overridden:
+            public abstract fun <get-count> (): kotlin.Int declared in foo.bar.Counter.Mutable
+          BLOCK_BODY
+            RETURN type=kotlin.Nothing from='public final fun <get-count> (): kotlin.Int declared in foo.bar.Counter.SnapshotMutable'
+              CALL 'public abstract fun <get-intValue> (): kotlin.Int declared in androidx.compose.runtime.MutableIntState' type=kotlin.Int origin=null
+                ARG <this>: GET_FIELD 'FIELD GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.Default] name:count$SnapshottableHolder type:androidx.compose.runtime.MutableIntState visibility:private [final] declared in foo.bar.Counter.SnapshotMutable' type=androidx.compose.runtime.MutableIntState origin=null
+                  receiver: GET_VAR '<this>: foo.bar.Counter.SnapshotMutable declared in foo.bar.Counter.SnapshotMutable.<get-count>' type=foo.bar.Counter.SnapshotMutable origin=null
+        FUN GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.Default] name:<set-count> visibility:public modality:FINAL returnType:kotlin.Unit
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Counter.SnapshotMutable
+          VALUE_PARAMETER kind:Regular name:<set-?> index:1 type:kotlin.Int
+          correspondingProperty: PROPERTY GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.SnapshotMutable] name:count visibility:public modality:FINAL [var]
+          overridden:
+            public abstract fun <set-count> (<set-?>: kotlin.Int): kotlin.Unit declared in foo.bar.Counter.Mutable
+          BLOCK_BODY
+            CALL 'public abstract fun <set-intValue> (<set-?>: kotlin.Int): kotlin.Unit declared in androidx.compose.runtime.MutableIntState' type=kotlin.Unit origin=null
+              ARG <this>: GET_FIELD 'FIELD GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.Default] name:count$SnapshottableHolder type:androidx.compose.runtime.MutableIntState visibility:private [final] declared in foo.bar.Counter.SnapshotMutable' type=androidx.compose.runtime.MutableIntState origin=null
+                receiver: GET_VAR '<this>: foo.bar.Counter.SnapshotMutable declared in foo.bar.Counter.SnapshotMutable.<set-count>' type=foo.bar.Counter.SnapshotMutable origin=null
+              ARG <set-?>: GET_VAR '<set-?>: kotlin.Int declared in foo.bar.Counter.SnapshotMutable.<set-count>' type=kotlin.Int origin=null
+      PROPERTY GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.SnapshotMutable] name:name visibility:public modality:FINAL [var]
+        overridden:
+          public abstract name: kotlin.String declared in foo.bar.Counter.Mutable
+        FUN GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.Default] name:<get-name> visibility:public modality:FINAL returnType:kotlin.String
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Counter.SnapshotMutable
+          correspondingProperty: PROPERTY GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.SnapshotMutable] name:name visibility:public modality:FINAL [var]
+          overridden:
+            public abstract fun <get-name> (): kotlin.String declared in foo.bar.Counter.Mutable
+          BLOCK_BODY
+            RETURN type=kotlin.Nothing from='public final fun <get-name> (): kotlin.String declared in foo.bar.Counter.SnapshotMutable'
+              CALL 'public abstract fun <get-value> (): T of androidx.compose.runtime.MutableState declared in androidx.compose.runtime.MutableState' type=kotlin.String origin=null
+                ARG <this>: GET_FIELD 'FIELD GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.Default] name:name$SnapshottableHolder type:androidx.compose.runtime.MutableState<kotlin.String> visibility:private [final] declared in foo.bar.Counter.SnapshotMutable' type=androidx.compose.runtime.MutableState<kotlin.String> origin=null
+                  receiver: GET_VAR '<this>: foo.bar.Counter.SnapshotMutable declared in foo.bar.Counter.SnapshotMutable.<get-name>' type=foo.bar.Counter.SnapshotMutable origin=null
+        FUN GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.Default] name:<set-name> visibility:public modality:FINAL returnType:kotlin.Unit
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Counter.SnapshotMutable
+          VALUE_PARAMETER kind:Regular name:<set-?> index:1 type:kotlin.String
+          correspondingProperty: PROPERTY GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.SnapshotMutable] name:name visibility:public modality:FINAL [var]
+          overridden:
+            public abstract fun <set-name> (<set-?>: kotlin.String): kotlin.Unit declared in foo.bar.Counter.Mutable
+          BLOCK_BODY
+            CALL 'public abstract fun <set-value> (<set-?>: T of androidx.compose.runtime.MutableState): kotlin.Unit declared in androidx.compose.runtime.MutableState' type=kotlin.Unit origin=null
+              ARG <this>: GET_FIELD 'FIELD GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.Default] name:name$SnapshottableHolder type:androidx.compose.runtime.MutableState<kotlin.String> visibility:private [final] declared in foo.bar.Counter.SnapshotMutable' type=androidx.compose.runtime.MutableState<kotlin.String> origin=null
+                receiver: GET_VAR '<this>: foo.bar.Counter.SnapshotMutable declared in foo.bar.Counter.SnapshotMutable.<set-name>' type=foo.bar.Counter.SnapshotMutable origin=null
+              ARG <set-?>: GET_VAR '<set-?>: kotlin.String declared in foo.bar.Counter.SnapshotMutable.<set-name>' type=kotlin.String origin=null
+    FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+      overridden:
+        public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun hashCode (): kotlin.Int declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun toString (): kotlin.String declared in kotlin.Any
+    PROPERTY GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.Default] name:count visibility:public modality:ABSTRACT [val]
+      FUN DEFAULT_PROPERTY_ACCESSOR name:<get-count> visibility:public modality:ABSTRACT returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Counter
+        correspondingProperty: PROPERTY GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.Default] name:count visibility:public modality:ABSTRACT [val]
+    PROPERTY GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.Default] name:name visibility:public modality:ABSTRACT [val]
+      FUN DEFAULT_PROPERTY_ACCESSOR name:<get-name> visibility:public modality:ABSTRACT returnType:kotlin.String
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Counter
+        correspondingProperty: PROPERTY GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.Default] name:name visibility:public modality:ABSTRACT [val]
+  FUN name:box visibility:public modality:FINAL returnType:kotlin.String
+    BLOCK_BODY
+      VAR name:state type:foo.bar.Counter.SnapshotMutable [val]
+        CALL 'public final fun toSnapshotMutable (): foo.bar.Counter.SnapshotMutable declared in foo.bar.Counter.Immutable' type=foo.bar.Counter.SnapshotMutable origin=null
+          ARG <this>: CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String, count: kotlin.Int) declared in foo.bar.Counter.Immutable' type=foo.bar.Counter.Immutable origin=null
+      CALL 'public final fun sendApplyNotifications (): kotlin.Unit declared in androidx.compose.runtime.snapshots.Snapshot.Companion' type=kotlin.Unit origin=null
+        ARG <this>: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=androidx.compose.runtime.snapshots.Snapshot.Companion
+      VAR name:applied type:kotlin.collections.MutableList<kotlin.collections.Set<kotlin.Any>> [val]
+        CALL 'public final fun mutableListOf <T> (): kotlin.collections.MutableList<T of kotlin.collections.mutableListOf> declared in kotlin.collections' type=kotlin.collections.MutableList<kotlin.collections.Set<kotlin.Any>> origin=null
+          TYPE_ARG T: kotlin.collections.Set<kotlin.Any>
+      VAR name:handle type:androidx.compose.runtime.snapshots.ObserverHandle [val]
+        CALL 'public final fun registerApplyObserver (observer: kotlin.Function2<kotlin.collections.Set<kotlin.Any>, androidx.compose.runtime.snapshots.Snapshot, kotlin.Unit>): androidx.compose.runtime.snapshots.ObserverHandle declared in androidx.compose.runtime.snapshots.Snapshot.Companion' type=androidx.compose.runtime.snapshots.ObserverHandle origin=null
+          ARG <this>: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=androidx.compose.runtime.snapshots.Snapshot.Companion
+          ARG observer: FUN_EXPR type=kotlin.Function2<kotlin.collections.Set<kotlin.Any>, androidx.compose.runtime.snapshots.Snapshot, kotlin.Unit> origin=LAMBDA
+            FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.Unit
+              VALUE_PARAMETER kind:Regular name:changed index:0 type:kotlin.collections.Set<kotlin.Any>
+              VALUE_PARAMETER UNDERSCORE_PARAMETER kind:Regular name:<unused var> index:1 type:androidx.compose.runtime.snapshots.Snapshot
+              BLOCK_BODY
+                CALL 'public final fun plusAssign <T> (<this>: kotlin.collections.MutableCollection<in T of kotlin.collections.plusAssign>, element: T of kotlin.collections.plusAssign): kotlin.Unit declared in kotlin.collections' type=kotlin.Unit origin=PLUSEQ
+                  TYPE_ARG T: kotlin.collections.Set<kotlin.Any>
+                  ARG <this>: GET_VAR 'val applied: kotlin.collections.MutableList<kotlin.collections.Set<kotlin.Any>> declared in foo.bar.box' type=kotlin.collections.MutableList<kotlin.collections.Set<kotlin.Any>> origin=PLUSEQ
+                  ARG element: GET_VAR 'changed: kotlin.collections.Set<kotlin.Any> declared in foo.bar.box.<anonymous>' type=kotlin.collections.Set<kotlin.Any> origin=null
+      TRY type=kotlin.Unit
+        try: BLOCK type=kotlin.Unit origin=null
+          VAR name:before type:androidx.compose.runtime.snapshots.Snapshot [val]
+            CALL 'public final fun takeSnapshot (readObserver: kotlin.Function1<kotlin.Any, kotlin.Unit>?): androidx.compose.runtime.snapshots.Snapshot declared in androidx.compose.runtime.snapshots.Snapshot.Companion' type=androidx.compose.runtime.snapshots.Snapshot origin=null
+              ARG <this>: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=androidx.compose.runtime.snapshots.Snapshot.Companion
+          TYPE_OP type=kotlin.Unit origin=IMPLICIT_COERCION_TO_UNIT typeOperand=kotlin.Unit
+            CALL 'public final fun update (name: kotlin.String, count: kotlin.Int): foo.bar.Counter.SnapshotMutable declared in foo.bar.Counter.SnapshotMutable' type=foo.bar.Counter.SnapshotMutable origin=null
+              ARG <this>: GET_VAR 'val state: foo.bar.Counter.SnapshotMutable declared in foo.bar.box' type=foo.bar.Counter.SnapshotMutable origin=null
+              ARG name: CONST String type=kotlin.String value="updated"
+              ARG count: CONST Int type=kotlin.Int value=1
+          VAR name:sawOld type:kotlin.Boolean [val]
+            CALL 'public final fun enter <T> (block: kotlin.Function0<T of androidx.compose.runtime.snapshots.Snapshot.enter>): T of androidx.compose.runtime.snapshots.Snapshot.enter declared in androidx.compose.runtime.snapshots.Snapshot' type=kotlin.Boolean origin=null
+              TYPE_ARG T: kotlin.Boolean
+              ARG <this>: GET_VAR 'val before: androidx.compose.runtime.snapshots.Snapshot declared in foo.bar.box' type=androidx.compose.runtime.snapshots.Snapshot origin=null
+              ARG block: FUN_EXPR type=kotlin.Function0<kotlin.Boolean> origin=LAMBDA
+                FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.Boolean
+                  BLOCK_BODY
+                    RETURN type=kotlin.Nothing from='local final fun <anonymous> (): kotlin.Boolean declared in foo.bar.box'
+                      WHEN type=kotlin.Boolean origin=ANDAND
+                        BRANCH
+                          if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
+                            ARG arg0: CALL 'public final fun <get-name> (): kotlin.String declared in foo.bar.Counter.SnapshotMutable' type=kotlin.String origin=GET_PROPERTY
+                              ARG <this>: GET_VAR 'val state: foo.bar.Counter.SnapshotMutable declared in foo.bar.box' type=foo.bar.Counter.SnapshotMutable origin=null
+                            ARG arg1: CONST String type=kotlin.String value="initial"
+                          then: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
+                            ARG arg0: CALL 'public final fun <get-count> (): kotlin.Int declared in foo.bar.Counter.SnapshotMutable' type=kotlin.Int origin=GET_PROPERTY
+                              ARG <this>: GET_VAR 'val state: foo.bar.Counter.SnapshotMutable declared in foo.bar.box' type=foo.bar.Counter.SnapshotMutable origin=null
+                            ARG arg1: CONST Int type=kotlin.Int value=0
+                        BRANCH
+                          if: CONST Boolean type=kotlin.Boolean value=true
+                          then: CONST Boolean type=kotlin.Boolean value=false
+          CALL 'public open fun dispose (): kotlin.Unit declared in androidx.compose.runtime.snapshots.Snapshot' type=kotlin.Unit origin=null
+            ARG <this>: GET_VAR 'val before: androidx.compose.runtime.snapshots.Snapshot declared in foo.bar.box' type=androidx.compose.runtime.snapshots.Snapshot origin=null
+          WHEN type=kotlin.Unit origin=IF
+            BRANCH
+              if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=null
+                ARG <this>: GET_VAR 'val sawOld: kotlin.Boolean declared in foo.bar.box' type=kotlin.Boolean origin=null
+              then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in foo.bar'
+                CONST String type=kotlin.String value="Fail 1"
+          WHEN type=kotlin.Unit origin=IF
+            BRANCH
+              if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+                ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+                  ARG arg0: CALL 'public abstract fun <get-size> (): kotlin.Int declared in kotlin.collections.MutableList' type=kotlin.Int origin=GET_PROPERTY
+                    ARG <this>: GET_VAR 'val applied: kotlin.collections.MutableList<kotlin.collections.Set<kotlin.Any>> declared in foo.bar.box' type=kotlin.collections.MutableList<kotlin.collections.Set<kotlin.Any>> origin=null
+                  ARG arg1: CONST Int type=kotlin.Int value=1
+              then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in foo.bar'
+                STRING_CONCATENATION type=kotlin.String
+                  CONST String type=kotlin.String value="Fail 2: "
+                  CALL 'public abstract fun <get-size> (): kotlin.Int declared in kotlin.collections.MutableList' type=kotlin.Int origin=GET_PROPERTY
+                    ARG <this>: GET_VAR 'val applied: kotlin.collections.MutableList<kotlin.collections.Set<kotlin.Any>> declared in foo.bar.box' type=kotlin.collections.MutableList<kotlin.collections.Set<kotlin.Any>> origin=null
+                  CONST String type=kotlin.String value=" notifications"
+          WHEN type=kotlin.Unit origin=IF
+            BRANCH
+              if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+                ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+                  ARG arg0: CALL 'public abstract fun <get-size> (): kotlin.Int declared in kotlin.collections.Set' type=kotlin.Int origin=GET_PROPERTY
+                    ARG <this>: CALL 'public final fun single <T> (<this>: kotlin.collections.List<T of kotlin.collections.single>): T of kotlin.collections.single declared in kotlin.collections' type=kotlin.collections.Set<kotlin.Any> origin=null
+                      TYPE_ARG T: kotlin.collections.Set<kotlin.Any>
+                      ARG <this>: GET_VAR 'val applied: kotlin.collections.MutableList<kotlin.collections.Set<kotlin.Any>> declared in foo.bar.box' type=kotlin.collections.MutableList<kotlin.collections.Set<kotlin.Any>> origin=null
+                  ARG arg1: CONST Int type=kotlin.Int value=2
+              then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in foo.bar'
+                STRING_CONCATENATION type=kotlin.String
+                  CONST String type=kotlin.String value="Fail 3: "
+                  CALL 'public abstract fun <get-size> (): kotlin.Int declared in kotlin.collections.Set' type=kotlin.Int origin=GET_PROPERTY
+                    ARG <this>: CALL 'public final fun single <T> (<this>: kotlin.collections.List<T of kotlin.collections.single>): T of kotlin.collections.single declared in kotlin.collections' type=kotlin.collections.Set<kotlin.Any> origin=null
+                      TYPE_ARG T: kotlin.collections.Set<kotlin.Any>
+                      ARG <this>: GET_VAR 'val applied: kotlin.collections.MutableList<kotlin.collections.Set<kotlin.Any>> declared in foo.bar.box' type=kotlin.collections.MutableList<kotlin.collections.Set<kotlin.Any>> origin=null
+                  CONST String type=kotlin.String value=" objects"
+          WHEN type=kotlin.Unit origin=IF
+            BRANCH
+              if: WHEN type=kotlin.Boolean origin=OROR
+                BRANCH
+                  if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+                    ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+                      ARG arg0: CALL 'public final fun <get-name> (): kotlin.String declared in foo.bar.Counter.SnapshotMutable' type=kotlin.String origin=GET_PROPERTY
+                        ARG <this>: GET_VAR 'val state: foo.bar.Counter.SnapshotMutable declared in foo.bar.box' type=foo.bar.Counter.SnapshotMutable origin=null
+                      ARG arg1: CONST String type=kotlin.String value="updated"
+                  then: CONST Boolean type=kotlin.Boolean value=true
+                BRANCH
+                  if: CONST Boolean type=kotlin.Boolean value=true
+                  then: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+                    ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+                      ARG arg0: CALL 'public final fun <get-count> (): kotlin.Int declared in foo.bar.Counter.SnapshotMutable' type=kotlin.Int origin=GET_PROPERTY
+                        ARG <this>: GET_VAR 'val state: foo.bar.Counter.SnapshotMutable declared in foo.bar.box' type=foo.bar.Counter.SnapshotMutable origin=null
+                      ARG arg1: CONST Int type=kotlin.Int value=1
+              then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in foo.bar'
+                CONST String type=kotlin.String value="Fail 4"
+          VAR name:readOnly type:androidx.compose.runtime.snapshots.Snapshot [val]
+            CALL 'public final fun takeSnapshot (readObserver: kotlin.Function1<kotlin.Any, kotlin.Unit>?): androidx.compose.runtime.snapshots.Snapshot declared in androidx.compose.runtime.snapshots.Snapshot.Companion' type=androidx.compose.runtime.snapshots.Snapshot origin=null
+              ARG <this>: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=androidx.compose.runtime.snapshots.Snapshot.Companion
+          VAR name:threw type:kotlin.Boolean [val]
+            TRY type=kotlin.Boolean
+              try: BLOCK type=kotlin.Boolean origin=null
+                TYPE_OP type=kotlin.Unit origin=IMPLICIT_COERCION_TO_UNIT typeOperand=kotlin.Unit
+                  CALL 'public final fun enter <T> (block: kotlin.Function0<T of androidx.compose.runtime.snapshots.Snapshot.enter>): T of androidx.compose.runtime.snapshots.Snapshot.enter declared in androidx.compose.runtime.snapshots.Snapshot' type=foo.bar.Counter.SnapshotMutable origin=null
+                    TYPE_ARG T: foo.bar.Counter.SnapshotMutable
+                    ARG <this>: GET_VAR 'val readOnly: androidx.compose.runtime.snapshots.Snapshot declared in foo.bar.box' type=androidx.compose.runtime.snapshots.Snapshot origin=null
+                    ARG block: FUN_EXPR type=kotlin.Function0<foo.bar.Counter.SnapshotMutable> origin=LAMBDA
+                      FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:foo.bar.Counter.SnapshotMutable
+                        BLOCK_BODY
+                          RETURN type=kotlin.Nothing from='local final fun <anonymous> (): foo.bar.Counter.SnapshotMutable declared in foo.bar.box'
+                            CALL 'public final fun update (name: kotlin.String, count: kotlin.Int): foo.bar.Counter.SnapshotMutable declared in foo.bar.Counter.SnapshotMutable' type=foo.bar.Counter.SnapshotMutable origin=null
+                              ARG <this>: GET_VAR 'val state: foo.bar.Counter.SnapshotMutable declared in foo.bar.box' type=foo.bar.Counter.SnapshotMutable origin=null
+                              ARG count: CONST Int type=kotlin.Int value=2
+                CONST Boolean type=kotlin.Boolean value=false
+              CATCH parameter=val e: java.lang.IllegalStateException declared in foo.bar.box
+                VAR CATCH_PARAMETER name:e type:java.lang.IllegalStateException [val]
+                BLOCK type=kotlin.Boolean origin=null
+                  CONST Boolean type=kotlin.Boolean value=true
+              finally: BLOCK type=kotlin.Unit origin=null
+                CALL 'public open fun dispose (): kotlin.Unit declared in androidx.compose.runtime.snapshots.Snapshot' type=kotlin.Unit origin=null
+                  ARG <this>: GET_VAR 'val readOnly: androidx.compose.runtime.snapshots.Snapshot declared in foo.bar.box' type=androidx.compose.runtime.snapshots.Snapshot origin=null
+          WHEN type=kotlin.Unit origin=IF
+            BRANCH
+              if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=null
+                ARG <this>: GET_VAR 'val threw: kotlin.Boolean declared in foo.bar.box' type=kotlin.Boolean origin=null
+              then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in foo.bar'
+                CONST String type=kotlin.String value="Fail 5"
+          WHEN type=kotlin.Unit origin=IF
+            BRANCH
+              if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+                ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+                  ARG arg0: CALL 'public final fun <get-count> (): kotlin.Int declared in foo.bar.Counter.SnapshotMutable' type=kotlin.Int origin=GET_PROPERTY
+                    ARG <this>: GET_VAR 'val state: foo.bar.Counter.SnapshotMutable declared in foo.bar.box' type=foo.bar.Counter.SnapshotMutable origin=null
+                  ARG arg1: CONST Int type=kotlin.Int value=1
+              then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in foo.bar'
+                CONST String type=kotlin.String value="Fail 6"
+        finally: BLOCK type=kotlin.Unit origin=null
+          CALL 'public abstract fun dispose (): kotlin.Unit declared in androidx.compose.runtime.snapshots.ObserverHandle' type=kotlin.Unit origin=null
+            ARG <this>: GET_VAR 'val handle: androidx.compose.runtime.snapshots.ObserverHandle declared in foo.bar.box' type=androidx.compose.runtime.snapshots.ObserverHandle origin=null
+      RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in foo.bar'
+        CONST String type=kotlin.String value="OK"

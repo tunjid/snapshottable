@@ -249,12 +249,20 @@ FILE fqName:foo.bar fileName:/data_class_methods.kt
             CALL 'public final fun <get-data> (): kotlin.String declared in foo.bar.DataMethodsState.SnapshotMutable' type=kotlin.String origin=null
               ARG <this>: GET_VAR '<this>: foo.bar.DataMethodsState.SnapshotMutable declared in foo.bar.DataMethodsState.SnapshotMutable.update' type=foo.bar.DataMethodsState.SnapshotMutable origin=null
         BLOCK_BODY
-          CALL 'public final fun <set-id> (<set-?>: kotlin.Int): kotlin.Unit declared in foo.bar.DataMethodsState.SnapshotMutable' type=kotlin.Unit origin=null
-            ARG <this>: GET_VAR '<this>: foo.bar.DataMethodsState.SnapshotMutable declared in foo.bar.DataMethodsState.SnapshotMutable.update' type=foo.bar.DataMethodsState.SnapshotMutable origin=null
-            ARG <set-?>: GET_VAR 'id: kotlin.Int declared in foo.bar.DataMethodsState.SnapshotMutable.update' type=kotlin.Int origin=null
-          CALL 'public final fun <set-data> (<set-?>: kotlin.String): kotlin.Unit declared in foo.bar.DataMethodsState.SnapshotMutable' type=kotlin.Unit origin=null
-            ARG <this>: GET_VAR '<this>: foo.bar.DataMethodsState.SnapshotMutable declared in foo.bar.DataMethodsState.SnapshotMutable.update' type=foo.bar.DataMethodsState.SnapshotMutable origin=null
-            ARG <set-?>: GET_VAR 'data: kotlin.String declared in foo.bar.DataMethodsState.SnapshotMutable.update' type=kotlin.String origin=null
+          CALL 'public final fun withMutableSnapshot <R> (block: kotlin.Function0<R of androidx.compose.runtime.snapshots.Snapshot.Companion.withMutableSnapshot>): R of androidx.compose.runtime.snapshots.Snapshot.Companion.withMutableSnapshot declared in androidx.compose.runtime.snapshots.Snapshot.Companion' type=kotlin.Unit origin=null
+            TYPE_ARG R: kotlin.Unit
+            ARG <this>: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=androidx.compose.runtime.snapshots.Snapshot.Companion
+            ARG block: FUN_EXPR type=kotlin.Function0<kotlin.Unit> origin=LAMBDA
+              FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.Unit
+                BLOCK_BODY
+                  CALL 'public final fun <set-id> (<set-?>: kotlin.Int): kotlin.Unit declared in foo.bar.DataMethodsState.SnapshotMutable' type=kotlin.Unit origin=null
+                    ARG <this>: GET_VAR '<this>: foo.bar.DataMethodsState.SnapshotMutable declared in foo.bar.DataMethodsState.SnapshotMutable.update' type=foo.bar.DataMethodsState.SnapshotMutable origin=null
+                    ARG <set-?>: GET_VAR 'id: kotlin.Int declared in foo.bar.DataMethodsState.SnapshotMutable.update' type=kotlin.Int origin=null
+                  CALL 'public final fun <set-data> (<set-?>: kotlin.String): kotlin.Unit declared in foo.bar.DataMethodsState.SnapshotMutable' type=kotlin.Unit origin=null
+                    ARG <this>: GET_VAR '<this>: foo.bar.DataMethodsState.SnapshotMutable declared in foo.bar.DataMethodsState.SnapshotMutable.update' type=foo.bar.DataMethodsState.SnapshotMutable origin=null
+                    ARG <set-?>: GET_VAR 'data: kotlin.String declared in foo.bar.DataMethodsState.SnapshotMutable.update' type=kotlin.String origin=null
+                  RETURN type=kotlin.Nothing from='local final fun <anonymous> (): kotlin.Unit declared in foo.bar.DataMethodsState.SnapshotMutable.update'
+                    GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Unit modality:FINAL visibility:public superTypes:[kotlin.Any]' type=kotlin.Unit
           RETURN type=kotlin.Nothing from='public final fun update (id: kotlin.Int, data: kotlin.String): foo.bar.DataMethodsState.SnapshotMutable declared in foo.bar.DataMethodsState.SnapshotMutable'
             GET_VAR '<this>: foo.bar.DataMethodsState.SnapshotMutable declared in foo.bar.DataMethodsState.SnapshotMutable.update' type=foo.bar.DataMethodsState.SnapshotMutable origin=null
       PROPERTY GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.SnapshotMutable] name:data visibility:public modality:FINAL [var]

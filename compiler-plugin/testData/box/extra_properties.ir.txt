@@ -249,12 +249,20 @@ FILE fqName:foo.bar fileName:/extra_properties.kt
             CALL 'public final fun <get-extra> (): kotlin.String declared in foo.bar.ExtraState.SnapshotMutable' type=kotlin.String origin=null
               ARG <this>: GET_VAR '<this>: foo.bar.ExtraState.SnapshotMutable declared in foo.bar.ExtraState.SnapshotMutable.update' type=foo.bar.ExtraState.SnapshotMutable origin=null
         BLOCK_BODY
-          CALL 'public final fun <set-base> (<set-?>: kotlin.Int): kotlin.Unit declared in foo.bar.ExtraState.SnapshotMutable' type=kotlin.Unit origin=null
-            ARG <this>: GET_VAR '<this>: foo.bar.ExtraState.SnapshotMutable declared in foo.bar.ExtraState.SnapshotMutable.update' type=foo.bar.ExtraState.SnapshotMutable origin=null
-            ARG <set-?>: GET_VAR 'base: kotlin.Int declared in foo.bar.ExtraState.SnapshotMutable.update' type=kotlin.Int origin=null
-          CALL 'public final fun <set-extra> (<set-?>: kotlin.String): kotlin.Unit declared in foo.bar.ExtraState.SnapshotMutable' type=kotlin.Unit origin=null
-            ARG <this>: GET_VAR '<this>: foo.bar.ExtraState.SnapshotMutable declared in foo.bar.ExtraState.SnapshotMutable.update' type=foo.bar.ExtraState.SnapshotMutable origin=null
-            ARG <set-?>: GET_VAR 'extra: kotlin.String declared in foo.bar.ExtraState.SnapshotMutable.update' type=kotlin.String origin=null
+          CALL 'public final fun withMutableSnapshot <R> (block: kotlin.Function0<R of androidx.compose.runtime.snapshots.Snapshot.Companion.withMutableSnapshot>): R of androidx.compose.runtime.snapshots.Snapshot.Companion.withMutableSnapshot declared in androidx.compose.runtime.snapshots.Snapshot.Companion' type=kotlin.Unit origin=null
+            TYPE_ARG R: kotlin.Unit
+            ARG <this>: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=androidx.compose.runtime.snapshots.Snapshot.Companion
+            ARG block: FUN_EXPR type=kotlin.Function0<kotlin.Unit> origin=LAMBDA
+              FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.Unit
+                BLOCK_BODY
+                  CALL 'public final fun <set-base> (<set-?>: kotlin.Int): kotlin.Unit declared in foo.bar.ExtraState.SnapshotMutable' type=kotlin.Unit origin=null
+                    ARG <this>: GET_VAR '<this>: foo.bar.ExtraState.SnapshotMutable declared in foo.bar.ExtraState.SnapshotMutable.update' type=foo.bar.ExtraState.SnapshotMutable origin=null
+                    ARG <set-?>: GET_VAR 'base: kotlin.Int declared in foo.bar.ExtraState.SnapshotMutable.update' type=kotlin.Int origin=null
+                  CALL 'public final fun <set-extra> (<set-?>: kotlin.String): kotlin.Unit declared in foo.bar.ExtraState.SnapshotMutable' type=kotlin.Unit origin=null
+                    ARG <this>: GET_VAR '<this>: foo.bar.ExtraState.SnapshotMutable declared in foo.bar.ExtraState.SnapshotMutable.update' type=foo.bar.ExtraState.SnapshotMutable origin=null
+                    ARG <set-?>: GET_VAR 'extra: kotlin.String declared in foo.bar.ExtraState.SnapshotMutable.update' type=kotlin.String origin=null
+                  RETURN type=kotlin.Nothing from='local final fun <anonymous> (): kotlin.Unit declared in foo.bar.ExtraState.SnapshotMutable.update'
+                    GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Unit modality:FINAL visibility:public superTypes:[kotlin.Any]' type=kotlin.Unit
           RETURN type=kotlin.Nothing from='public final fun update (base: kotlin.Int, extra: kotlin.String): foo.bar.ExtraState.SnapshotMutable declared in foo.bar.ExtraState.SnapshotMutable'
             GET_VAR '<this>: foo.bar.ExtraState.SnapshotMutable declared in foo.bar.ExtraState.SnapshotMutable.update' type=foo.bar.ExtraState.SnapshotMutable origin=null
       PROPERTY GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.SnapshotMutable] name:base visibility:public modality:FINAL [var]

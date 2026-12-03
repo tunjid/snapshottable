@@ -6,6 +6,7 @@
 package com.tunjid.snapshottable.ir
 
 import com.tunjid.snapshottable.Snapshottable
+import com.tunjid.snapshottable.compat.CompatContext
 import com.tunjid.snapshottable.fir.FUN_NAME_TO_SNAPSHOT_MUTABLE
 import com.tunjid.snapshottable.fir.FUN_NAME_TO_SPEC
 import com.tunjid.snapshottable.fir.MEMBER_FUN_NAME_UPDATE
@@ -39,7 +40,6 @@ import org.jetbrains.kotlin.ir.expressions.impl.IrInstanceInitializerCallImpl
 import org.jetbrains.kotlin.ir.types.IrSimpleType
 import org.jetbrains.kotlin.ir.types.getClass
 import org.jetbrains.kotlin.ir.types.typeOrNull
-import org.jetbrains.kotlin.ir.util.constructedClass
 import org.jetbrains.kotlin.ir.util.hasDefaultValue
 import org.jetbrains.kotlin.ir.util.isFinalClass
 import org.jetbrains.kotlin.ir.util.nonDispatchParameters
@@ -50,6 +50,7 @@ import org.jetbrains.kotlin.name.Name
 
 class SnapshottableIrBodyGenerator(
     private val context: IrPluginContext,
+    private val compatContext: CompatContext,
 ) : IrVisitorVoid() {
 
     override fun visitElement(
@@ -129,7 +130,7 @@ class SnapshottableIrBodyGenerator(
         val properties = mutableClass.declarations.filterIsInstance<IrProperty>()
 
         val irBuilder = MutableStateFunctionBuilder(
-            context = context,
+            pluginContext = context,
             function = function,
         )
         return irBuilder.apply {
@@ -138,15 +139,20 @@ class SnapshottableIrBodyGenerator(
                 .forEach { irValueParameter ->
                     irValueParameter.defaultValue = defaultValue(irValueParameter)
                 }
-            function.nonDispatchParameters.forEach { parameter ->
-                val property = properties.single {
-                    it.name == parameter.name
-                }
-                val setter = requireNotNull(property.setter)
+            // Apply every write in a single mutable snapshot so observers see one atomic change.
+            +irWithMutableSnapshot(
+                lambdaOrigin = compatContext.localFunctionForLambdaOrigin,
+            ) {
+                function.nonDispatchParameters.forEach { parameter ->
+                    val property = properties.single {
+                        it.name == parameter.name
+                    }
+                    val setter = requireNotNull(property.setter)
 
-                +irCall(setter).apply {
-                    arguments[0] = irGet(receiver)
-                    arguments[MutableClassSetterArgumentIndex] = irGet(parameter)
+                    +irCall(setter).apply {
+                        arguments[0] = irGet(receiver)
+                        arguments[MutableClassSetterArgumentIndex] = irGet(parameter)
+                    }
                 }
             }
             +irReturn(irGet(receiver))
@@ -172,7 +178,7 @@ class SnapshottableIrBodyGenerator(
             .associateBy { it.name }
 
         val irBuilder = MutableStateFunctionBuilder(
-            context = context,
+            pluginContext = context,
             function = function,
         )
         return irBuilder.apply {
