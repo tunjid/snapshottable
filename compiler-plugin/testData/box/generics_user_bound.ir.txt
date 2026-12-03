@@ -316,12 +316,20 @@ FILE fqName:foo.app fileName:/app.kt
             CALL 'public final fun <get-label> (): kotlin.String declared in foo.app.MarkerState.SnapshotMutable' type=kotlin.String origin=null
               ARG <this>: GET_VAR '<this>: foo.app.MarkerState.SnapshotMutable<T of foo.app.MarkerState.SnapshotMutable> declared in foo.app.MarkerState.SnapshotMutable.update' type=foo.app.MarkerState.SnapshotMutable<T of foo.app.MarkerState.SnapshotMutable> origin=null
         BLOCK_BODY
-          CALL 'public final fun <set-value> (<set-?>: T of foo.app.MarkerState.SnapshotMutable): kotlin.Unit declared in foo.app.MarkerState.SnapshotMutable' type=kotlin.Unit origin=null
-            ARG <this>: GET_VAR '<this>: foo.app.MarkerState.SnapshotMutable<T of foo.app.MarkerState.SnapshotMutable> declared in foo.app.MarkerState.SnapshotMutable.update' type=foo.app.MarkerState.SnapshotMutable<T of foo.app.MarkerState.SnapshotMutable> origin=null
-            ARG <set-?>: GET_VAR 'value: T of foo.app.MarkerState.SnapshotMutable declared in foo.app.MarkerState.SnapshotMutable.update' type=T of foo.app.MarkerState.SnapshotMutable origin=null
-          CALL 'public final fun <set-label> (<set-?>: kotlin.String): kotlin.Unit declared in foo.app.MarkerState.SnapshotMutable' type=kotlin.Unit origin=null
-            ARG <this>: GET_VAR '<this>: foo.app.MarkerState.SnapshotMutable<T of foo.app.MarkerState.SnapshotMutable> declared in foo.app.MarkerState.SnapshotMutable.update' type=foo.app.MarkerState.SnapshotMutable<T of foo.app.MarkerState.SnapshotMutable> origin=null
-            ARG <set-?>: GET_VAR 'label: kotlin.String declared in foo.app.MarkerState.SnapshotMutable.update' type=kotlin.String origin=null
+          CALL 'public final fun withMutableSnapshot <R> (block: kotlin.Function0<R of androidx.compose.runtime.snapshots.Snapshot.Companion.withMutableSnapshot>): R of androidx.compose.runtime.snapshots.Snapshot.Companion.withMutableSnapshot declared in androidx.compose.runtime.snapshots.Snapshot.Companion' type=kotlin.Unit origin=null
+            TYPE_ARG R: kotlin.Unit
+            ARG <this>: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=androidx.compose.runtime.snapshots.Snapshot.Companion
+            ARG block: FUN_EXPR type=kotlin.Function0<kotlin.Unit> origin=LAMBDA
+              FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.Unit
+                BLOCK_BODY
+                  CALL 'public final fun <set-value> (<set-?>: T of foo.app.MarkerState.SnapshotMutable): kotlin.Unit declared in foo.app.MarkerState.SnapshotMutable' type=kotlin.Unit origin=null
+                    ARG <this>: GET_VAR '<this>: foo.app.MarkerState.SnapshotMutable<T of foo.app.MarkerState.SnapshotMutable> declared in foo.app.MarkerState.SnapshotMutable.update' type=foo.app.MarkerState.SnapshotMutable<T of foo.app.MarkerState.SnapshotMutable> origin=null
+                    ARG <set-?>: GET_VAR 'value: T of foo.app.MarkerState.SnapshotMutable declared in foo.app.MarkerState.SnapshotMutable.update' type=T of foo.app.MarkerState.SnapshotMutable origin=null
+                  CALL 'public final fun <set-label> (<set-?>: kotlin.String): kotlin.Unit declared in foo.app.MarkerState.SnapshotMutable' type=kotlin.Unit origin=null
+                    ARG <this>: GET_VAR '<this>: foo.app.MarkerState.SnapshotMutable<T of foo.app.MarkerState.SnapshotMutable> declared in foo.app.MarkerState.SnapshotMutable.update' type=foo.app.MarkerState.SnapshotMutable<T of foo.app.MarkerState.SnapshotMutable> origin=null
+                    ARG <set-?>: GET_VAR 'label: kotlin.String declared in foo.app.MarkerState.SnapshotMutable.update' type=kotlin.String origin=null
+                  RETURN type=kotlin.Nothing from='local final fun <anonymous> (): kotlin.Unit declared in foo.app.MarkerState.SnapshotMutable.update'
+                    GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Unit modality:FINAL visibility:public superTypes:[kotlin.Any]' type=kotlin.Unit
           RETURN type=kotlin.Nothing from='public final fun update (value: T of foo.app.MarkerState.SnapshotMutable, label: kotlin.String): foo.app.MarkerState.SnapshotMutable<T of foo.app.MarkerState.SnapshotMutable> declared in foo.app.MarkerState.SnapshotMutable'
             GET_VAR '<this>: foo.app.MarkerState.SnapshotMutable<T of foo.app.MarkerState.SnapshotMutable> declared in foo.app.MarkerState.SnapshotMutable.update' type=foo.app.MarkerState.SnapshotMutable<T of foo.app.MarkerState.SnapshotMutable> origin=null
       PROPERTY GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.SnapshotMutable] name:label visibility:public modality:FINAL [var]

@@ -1,0 +1,134 @@
+FILE: atomic_update.kt
+    package foo.bar
+
+    public final fun box(): R|kotlin/String| {
+        lval state: R|foo/bar/Counter.SnapshotMutable| = Q|foo/bar/Counter|.R|foo/bar/Counter.Immutable.Immutable|().R|foo/bar/Counter.Immutable.toSnapshotMutable|()
+        Q|androidx/compose/runtime/snapshots/Snapshot|.R|androidx/compose/runtime/snapshots/Snapshot.Companion.sendApplyNotifications|()
+        lval applied: R|kotlin/collections/MutableList<kotlin/collections/Set<kotlin/Any>>| = R|kotlin/collections/mutableListOf|<R|kotlin/collections/Set<kotlin/Any>|>()
+        lval handle: R|androidx/compose/runtime/snapshots/ObserverHandle| = Q|androidx/compose/runtime/snapshots/Snapshot|.R|androidx/compose/runtime/snapshots/Snapshot.Companion.registerApplyObserver|(<L> = registerApplyObserver@fun <anonymous>(changed: R|kotlin/collections/Set<kotlin/Any>|, <unused var>: R|androidx/compose/runtime/snapshots/Snapshot|): R|kotlin/Unit| <inline=NoInline>  {
+            R|<local>/applied|.R|kotlin/collections/plusAssign|<R|kotlin/collections/Set<kotlin/Any>|>(R|<local>/changed|)
+        }
+        )
+        try {
+            lval before: R|androidx/compose/runtime/snapshots/Snapshot| = Q|androidx/compose/runtime/snapshots/Snapshot|.R|androidx/compose/runtime/snapshots/Snapshot.Companion.takeSnapshot|()
+            R|<local>/state|.R|foo/bar/Counter.SnapshotMutable.update|(String(updated), Int(1))
+            lval sawOld: R|kotlin/Boolean| = R|<local>/before|.R|androidx/compose/runtime/snapshots/Snapshot.enter|<R|kotlin/Boolean|>(<L> = enter@fun <anonymous>(): R|kotlin/Boolean| <inline=Inline, kind=UNKNOWN>  {
+                ^ ==(R|<local>/state|.R|foo/bar/Counter.SnapshotMutable.name|, String(initial)) && ==(R|<local>/state|.R|foo/bar/Counter.SnapshotMutable.count|, Int(0))
+            }
+            )
+            R|<local>/before|.R|androidx/compose/runtime/snapshots/Snapshot.dispose|()
+            when () {
+                R|<local>/sawOld|.R|kotlin/Boolean.not|() ->  {
+                    ^box String(Fail 1)
+                }
+            }
+
+            when () {
+                !=(R|<local>/applied|.R|SubstitutionOverride<kotlin/collections/MutableList.size: R|kotlin/Int|>|, Int(1)) ->  {
+                    ^box <strcat>(String(Fail 2: ), R|<local>/applied|.R|SubstitutionOverride<kotlin/collections/MutableList.size: R|kotlin/Int|>|, String( notifications))
+                }
+            }
+
+            when () {
+                !=(R|<local>/applied|.R|kotlin/collections/single|<R|kotlin/collections/Set<kotlin/Any>|>().R|SubstitutionOverride<kotlin/collections/Set.size: R|kotlin/Int|>|, Int(2)) ->  {
+                    ^box <strcat>(String(Fail 3: ), R|<local>/applied|.R|kotlin/collections/single|<R|kotlin/collections/Set<kotlin/Any>|>().R|SubstitutionOverride<kotlin/collections/Set.size: R|kotlin/Int|>|, String( objects))
+                }
+            }
+
+            when () {
+                !=(R|<local>/state|.R|foo/bar/Counter.SnapshotMutable.name|, String(updated)) || !=(R|<local>/state|.R|foo/bar/Counter.SnapshotMutable.count|, Int(1)) ->  {
+                    ^box String(Fail 4)
+                }
+            }
+
+            lval readOnly: R|androidx/compose/runtime/snapshots/Snapshot| = Q|androidx/compose/runtime/snapshots/Snapshot|.R|androidx/compose/runtime/snapshots/Snapshot.Companion.takeSnapshot|()
+            lval threw: R|kotlin/Boolean| = try {
+                R|<local>/readOnly|.R|androidx/compose/runtime/snapshots/Snapshot.enter|<R|foo/bar/Counter.SnapshotMutable|>(<L> = enter@fun <anonymous>(): R|foo/bar/Counter.SnapshotMutable| <inline=Inline, kind=UNKNOWN>  {
+                    ^ R|<local>/state|.R|foo/bar/Counter.SnapshotMutable.update|(Int(2))
+                }
+                )
+                Boolean(false)
+            }
+            catch (e: R|{kotlin/IllegalStateException=} java/lang/IllegalStateException|) {
+                Boolean(true)
+            }
+            finally {
+                R|<local>/readOnly|.R|androidx/compose/runtime/snapshots/Snapshot.dispose|()
+            }
+
+            when () {
+                R|<local>/threw|.R|kotlin/Boolean.not|() ->  {
+                    ^box String(Fail 5)
+                }
+            }
+
+            when () {
+                !=(R|<local>/state|.R|foo/bar/Counter.SnapshotMutable.count|, Int(1)) ->  {
+                    ^box String(Fail 6)
+                }
+            }
+
+        }
+        finally {
+            R|<local>/handle|.R|androidx/compose/runtime/snapshots/ObserverHandle.dispose|()
+        }
+
+        ^box String(OK)
+    }
+    @R|com/tunjid/snapshottable/Snapshottable|() public abstract interface Counter : R|kotlin/Any| {
+        @R|com/tunjid/snapshottable/SnapshotSpec|() public final data class Immutable : R|foo/bar/Counter| {
+            public constructor(name: R|kotlin/String| = String(initial), count: R|kotlin/Int| = Int(0)): R|foo/bar/Counter.Immutable| {
+                super<R|kotlin/Any|>()
+            }
+
+            public final override val name: R|kotlin/String| = R|<local>/name|
+                public get(): R|kotlin/String|
+
+            public final override val count: R|kotlin/Int| = R|<local>/count|
+                public get(): R|kotlin/Int|
+
+            public final operator fun component1(): R|kotlin/String|
+
+            public final operator fun component2(): R|kotlin/Int|
+
+            public final fun copy(name: R|kotlin/String| = this@R|foo/bar/Counter.Immutable|.R|foo/bar/Counter.Immutable.name|, count: R|kotlin/Int| = this@R|foo/bar/Counter.Immutable|.R|foo/bar/Counter.Immutable.count|): R|foo/bar/Counter.Immutable|
+
+            public final fun toSnapshotMutable(): R|foo/bar/Counter.SnapshotMutable|
+
+        }
+
+        public abstract val name: R|kotlin/String|
+            public get(): R|kotlin/String|
+
+        public abstract val count: R|kotlin/Int|
+            public get(): R|kotlin/Int|
+
+        public abstract interface Mutable : R|foo/bar/Counter| {
+            public abstract override var name: R|kotlin/String|
+                public get(): R|kotlin/String|
+                public set(value: R|kotlin/String|): R|kotlin/Unit|
+
+            public abstract override var count: R|kotlin/Int|
+                public get(): R|kotlin/Int|
+                public set(value: R|kotlin/Int|): R|kotlin/Unit|
+
+        }
+
+        @R|androidx/compose/runtime/Stable|() public final class SnapshotMutable : R|foo/bar/Counter.Mutable| {
+            public final override var name: R|kotlin/String|
+                public get(): R|kotlin/String|
+                public set(value: R|kotlin/String|): R|kotlin/Unit|
+
+            public final override var count: R|kotlin/Int|
+                public get(): R|kotlin/Int|
+                public set(value: R|kotlin/Int|): R|kotlin/Unit|
+
+            public final fun toSnapshotSpec(): R|foo/bar/Counter.Immutable|
+
+            public final fun update(name: R|kotlin/String| = R|kotlin/error|(), count: R|kotlin/Int| = R|kotlin/error|()): R|foo/bar/Counter.SnapshotMutable|
+
+            public constructor(name: R|kotlin/String|, count: R|kotlin/Int|): R|foo/bar/Counter.SnapshotMutable|
+
+        }
+
+    }

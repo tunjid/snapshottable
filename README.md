@@ -10,7 +10,7 @@ Snapshottable is a Kotlin compiler plugin that automatically generates mutable, 
 
 *   **Automatic Generation:** Generates a `SnapshotMutable` class for your state interfaces.
 *   **Compose Integration:** The generated mutable classes are backed by Compose `Snapshot` state, making them observable and thread-safe.
-*   **Flexible Mutation:** Supports both direct property assignment for individual updates and a generated `update` method (similar to `data class copy`) for bulk updates.
+*   **Flexible Mutation:** Supports both direct property assignment for individual updates and a generated `update` method (similar to `data class copy`) for atomic bulk updates.
 *   **Optimized Primitives:** Automatically delegates to specialized Compose snapshot state implementations for primitives (`Int`, `Float`, `Long`, `Double`) to avoid boxing overhead.
 *   **Two-Way Conversion:** Easily convert between your immutable "Spec" and the mutable "Snapshot" representation.
 *   **Serialization Support:** The separation of concerns allows you to mark the immutable "Spec" class as `@Serializable` or `@Parcelize`. This enables seamless integration with `rememberSaveable`, allowing you to persist state across configuration changes using the serializable spec, while using the mutable version for runtime updates.
@@ -80,13 +80,15 @@ Snapshottable is a Kotlin compiler plugin that automatically generates mutable, 
             // Generated: convert back to the immutable spec
             fun toSnapshotSpec(): Immutable
 
-            // Generated: bulk update; omitted arguments keep their current value
+            // Generated: atomic bulk update; omitted arguments keep their current value
             fun update(
                 count: Int = this.count,
                 text: String = this.text
             ): SnapshotMutable {
-                this.count = count
-                this.text = text
+                Snapshot.withMutableSnapshot {
+                    this.count = count
+                    this.text = text
+                }
                 return this
             }
         }
@@ -175,6 +177,29 @@ Snapshottable is a Kotlin compiler plugin that automatically generates mutable, 
         }
     }
     ```
+
+## Bulk updates and atomicity
+
+`update(...)` applies all of its writes inside a single `Snapshot.withMutableSnapshot { }`, so
+observers on any thread see one atomic change rather than a partially updated object. This has
+two consequences:
+
+-   Cost: each call takes and applies its own snapshot, which is more expensive than writing the
+    properties directly.
+-   Failure modes: `update` throws `SnapshotApplyConflictException` if another snapshot modified
+    the same state concurrently, and throws `IllegalStateException` if called from within a
+    read-only snapshot (for example, inside `derivedStateOf` or `snapshotFlow`).
+
+If you don't need atomicity, for example when all writes happen on one thread, assign the
+properties directly instead:
+
+```kotlin
+state.count = 0
+state.text = "Reset"
+```
+
+Direct writes go into the global snapshot. On Android and Compose Multiplatform they are batched
+into a single apply notification; elsewhere, call `Snapshot.sendApplyNotifications()` to apply them.
 
 ## Known Caveats
 

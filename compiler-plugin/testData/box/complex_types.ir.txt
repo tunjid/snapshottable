@@ -386,12 +386,20 @@ FILE fqName:foo.bar fileName:/complex_types.kt
             CALL 'public final fun <get-address> (): foo.bar.Address declared in foo.bar.ComplexState.SnapshotMutable' type=foo.bar.Address origin=null
               ARG <this>: GET_VAR '<this>: foo.bar.ComplexState.SnapshotMutable declared in foo.bar.ComplexState.SnapshotMutable.update' type=foo.bar.ComplexState.SnapshotMutable origin=null
         BLOCK_BODY
-          CALL 'public final fun <set-user> (<set-?>: kotlin.String): kotlin.Unit declared in foo.bar.ComplexState.SnapshotMutable' type=kotlin.Unit origin=null
-            ARG <this>: GET_VAR '<this>: foo.bar.ComplexState.SnapshotMutable declared in foo.bar.ComplexState.SnapshotMutable.update' type=foo.bar.ComplexState.SnapshotMutable origin=null
-            ARG <set-?>: GET_VAR 'user: kotlin.String declared in foo.bar.ComplexState.SnapshotMutable.update' type=kotlin.String origin=null
-          CALL 'public final fun <set-address> (<set-?>: foo.bar.Address): kotlin.Unit declared in foo.bar.ComplexState.SnapshotMutable' type=kotlin.Unit origin=null
-            ARG <this>: GET_VAR '<this>: foo.bar.ComplexState.SnapshotMutable declared in foo.bar.ComplexState.SnapshotMutable.update' type=foo.bar.ComplexState.SnapshotMutable origin=null
-            ARG <set-?>: GET_VAR 'address: foo.bar.Address declared in foo.bar.ComplexState.SnapshotMutable.update' type=foo.bar.Address origin=null
+          CALL 'public final fun withMutableSnapshot <R> (block: kotlin.Function0<R of androidx.compose.runtime.snapshots.Snapshot.Companion.withMutableSnapshot>): R of androidx.compose.runtime.snapshots.Snapshot.Companion.withMutableSnapshot declared in androidx.compose.runtime.snapshots.Snapshot.Companion' type=kotlin.Unit origin=null
+            TYPE_ARG R: kotlin.Unit
+            ARG <this>: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=androidx.compose.runtime.snapshots.Snapshot.Companion
+            ARG block: FUN_EXPR type=kotlin.Function0<kotlin.Unit> origin=LAMBDA
+              FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.Unit
+                BLOCK_BODY
+                  CALL 'public final fun <set-user> (<set-?>: kotlin.String): kotlin.Unit declared in foo.bar.ComplexState.SnapshotMutable' type=kotlin.Unit origin=null
+                    ARG <this>: GET_VAR '<this>: foo.bar.ComplexState.SnapshotMutable declared in foo.bar.ComplexState.SnapshotMutable.update' type=foo.bar.ComplexState.SnapshotMutable origin=null
+                    ARG <set-?>: GET_VAR 'user: kotlin.String declared in foo.bar.ComplexState.SnapshotMutable.update' type=kotlin.String origin=null
+                  CALL 'public final fun <set-address> (<set-?>: foo.bar.Address): kotlin.Unit declared in foo.bar.ComplexState.SnapshotMutable' type=kotlin.Unit origin=null
+                    ARG <this>: GET_VAR '<this>: foo.bar.ComplexState.SnapshotMutable declared in foo.bar.ComplexState.SnapshotMutable.update' type=foo.bar.ComplexState.SnapshotMutable origin=null
+                    ARG <set-?>: GET_VAR 'address: foo.bar.Address declared in foo.bar.ComplexState.SnapshotMutable.update' type=foo.bar.Address origin=null
+                  RETURN type=kotlin.Nothing from='local final fun <anonymous> (): kotlin.Unit declared in foo.bar.ComplexState.SnapshotMutable.update'
+                    GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Unit modality:FINAL visibility:public superTypes:[kotlin.Any]' type=kotlin.Unit
           RETURN type=kotlin.Nothing from='public final fun update (user: kotlin.String, address: foo.bar.Address): foo.bar.ComplexState.SnapshotMutable declared in foo.bar.ComplexState.SnapshotMutable'
             GET_VAR '<this>: foo.bar.ComplexState.SnapshotMutable declared in foo.bar.ComplexState.SnapshotMutable.update' type=foo.bar.ComplexState.SnapshotMutable origin=null
       PROPERTY GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.SnapshotMutable] name:address visibility:public modality:FINAL [var]

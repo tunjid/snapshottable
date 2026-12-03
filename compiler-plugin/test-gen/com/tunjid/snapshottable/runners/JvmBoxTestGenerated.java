@@ -31,6 +31,12 @@ public class JvmBoxTestGenerated extends AbstractJvmBoxTest {
   }
 
   @Test
+  @TestMetadata("atomic_update.kt")
+  public void testAtomic_update() {
+    run("atomic_update.kt");
+  }
+
+  @Test
   @TestMetadata("collections.kt")
   public void testCollections() {
     run("collections.kt");

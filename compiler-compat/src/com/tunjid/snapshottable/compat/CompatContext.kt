@@ -22,6 +22,7 @@ import org.jetbrains.kotlin.fir.symbols.impl.FirRegularClassSymbol
 import org.jetbrains.kotlin.fir.types.ConeKotlinType
 import org.jetbrains.kotlin.fir.types.FirResolvedTypeRef
 import org.jetbrains.kotlin.fir.types.FirTypeRef
+import org.jetbrains.kotlin.ir.declarations.IrDeclarationOrigin
 import org.jetbrains.kotlin.name.Name
 
 /**
@@ -205,6 +206,24 @@ interface CompatContext {
         visibility: Visibility? = this.visibility,
         modality: Modality? = this.modality,
     ): FirDeclarationStatus
+
+    // ---- IR declaration origins ----
+
+    /**
+     * Wraps `IrDeclarationOrigin.LOCAL_FUNCTION_FOR_LAMBDA`. Its companion getter returns
+     * `IrDeclarationOriginImpl` in Kotlin 2.3.0 and was widened to `IrDeclarationOrigin` in
+     * 2.3.20, so a plugin compiled against the new shape throws `NoSuchMethodError` on older
+     * compilers.
+     *
+     * Called from `ir/SnapshottableIrBodyGenerator.kt` (`generateUpdateFunction`, for the lambda
+     * passed to `Snapshot.withMutableSnapshot`).
+     */
+    @CompatApi(
+        since = "2.3.20",
+        reason = CompatApi.Reason.ABI_CHANGE,
+        message = "IrDeclarationOrigin.LOCAL_FUNCTION_FOR_LAMBDA getter return type widened from IrDeclarationOriginImpl",
+    )
+    val localFunctionForLambdaOrigin: IrDeclarationOrigin
 
     // ---- Factory / ServiceLoader plumbing ----
 

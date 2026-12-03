@@ -481,21 +481,29 @@ FILE fqName:foo.bar fileName:/simple.kt
             CALL 'public final fun <get-stepsPerSecond> (): kotlin.Double declared in foo.bar.State.SnapshotMutable' type=kotlin.Double origin=null
               ARG <this>: GET_VAR '<this>: foo.bar.State.SnapshotMutable declared in foo.bar.State.SnapshotMutable.update' type=foo.bar.State.SnapshotMutable origin=null
         BLOCK_BODY
-          CALL 'public final fun <set-activity> (<set-?>: kotlin.String): kotlin.Unit declared in foo.bar.State.SnapshotMutable' type=kotlin.Unit origin=null
-            ARG <this>: GET_VAR '<this>: foo.bar.State.SnapshotMutable declared in foo.bar.State.SnapshotMutable.update' type=foo.bar.State.SnapshotMutable origin=null
-            ARG <set-?>: GET_VAR 'activity: kotlin.String declared in foo.bar.State.SnapshotMutable.update' type=kotlin.String origin=null
-          CALL 'public final fun <set-stepCount> (<set-?>: kotlin.Int): kotlin.Unit declared in foo.bar.State.SnapshotMutable' type=kotlin.Unit origin=null
-            ARG <this>: GET_VAR '<this>: foo.bar.State.SnapshotMutable declared in foo.bar.State.SnapshotMutable.update' type=foo.bar.State.SnapshotMutable origin=null
-            ARG <set-?>: GET_VAR 'stepCount: kotlin.Int declared in foo.bar.State.SnapshotMutable.update' type=kotlin.Int origin=null
-          CALL 'public final fun <set-startTimeStamp> (<set-?>: kotlin.Long): kotlin.Unit declared in foo.bar.State.SnapshotMutable' type=kotlin.Unit origin=null
-            ARG <this>: GET_VAR '<this>: foo.bar.State.SnapshotMutable declared in foo.bar.State.SnapshotMutable.update' type=foo.bar.State.SnapshotMutable origin=null
-            ARG <set-?>: GET_VAR 'startTimeStamp: kotlin.Long declared in foo.bar.State.SnapshotMutable.update' type=kotlin.Long origin=null
-          CALL 'public final fun <set-totalDistanceInMiles> (<set-?>: kotlin.Float): kotlin.Unit declared in foo.bar.State.SnapshotMutable' type=kotlin.Unit origin=null
-            ARG <this>: GET_VAR '<this>: foo.bar.State.SnapshotMutable declared in foo.bar.State.SnapshotMutable.update' type=foo.bar.State.SnapshotMutable origin=null
-            ARG <set-?>: GET_VAR 'totalDistanceInMiles: kotlin.Float declared in foo.bar.State.SnapshotMutable.update' type=kotlin.Float origin=null
-          CALL 'public final fun <set-stepsPerSecond> (<set-?>: kotlin.Double): kotlin.Unit declared in foo.bar.State.SnapshotMutable' type=kotlin.Unit origin=null
-            ARG <this>: GET_VAR '<this>: foo.bar.State.SnapshotMutable declared in foo.bar.State.SnapshotMutable.update' type=foo.bar.State.SnapshotMutable origin=null
-            ARG <set-?>: GET_VAR 'stepsPerSecond: kotlin.Double declared in foo.bar.State.SnapshotMutable.update' type=kotlin.Double origin=null
+          CALL 'public final fun withMutableSnapshot <R> (block: kotlin.Function0<R of androidx.compose.runtime.snapshots.Snapshot.Companion.withMutableSnapshot>): R of androidx.compose.runtime.snapshots.Snapshot.Companion.withMutableSnapshot declared in androidx.compose.runtime.snapshots.Snapshot.Companion' type=kotlin.Unit origin=null
+            TYPE_ARG R: kotlin.Unit
+            ARG <this>: GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Companion modality:FINAL visibility:public [companion] superTypes:[kotlin.Any]' type=androidx.compose.runtime.snapshots.Snapshot.Companion
+            ARG block: FUN_EXPR type=kotlin.Function0<kotlin.Unit> origin=LAMBDA
+              FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.Unit
+                BLOCK_BODY
+                  CALL 'public final fun <set-activity> (<set-?>: kotlin.String): kotlin.Unit declared in foo.bar.State.SnapshotMutable' type=kotlin.Unit origin=null
+                    ARG <this>: GET_VAR '<this>: foo.bar.State.SnapshotMutable declared in foo.bar.State.SnapshotMutable.update' type=foo.bar.State.SnapshotMutable origin=null
+                    ARG <set-?>: GET_VAR 'activity: kotlin.String declared in foo.bar.State.SnapshotMutable.update' type=kotlin.String origin=null
+                  CALL 'public final fun <set-stepCount> (<set-?>: kotlin.Int): kotlin.Unit declared in foo.bar.State.SnapshotMutable' type=kotlin.Unit origin=null
+                    ARG <this>: GET_VAR '<this>: foo.bar.State.SnapshotMutable declared in foo.bar.State.SnapshotMutable.update' type=foo.bar.State.SnapshotMutable origin=null
+                    ARG <set-?>: GET_VAR 'stepCount: kotlin.Int declared in foo.bar.State.SnapshotMutable.update' type=kotlin.Int origin=null
+                  CALL 'public final fun <set-startTimeStamp> (<set-?>: kotlin.Long): kotlin.Unit declared in foo.bar.State.SnapshotMutable' type=kotlin.Unit origin=null
+                    ARG <this>: GET_VAR '<this>: foo.bar.State.SnapshotMutable declared in foo.bar.State.SnapshotMutable.update' type=foo.bar.State.SnapshotMutable origin=null
+                    ARG <set-?>: GET_VAR 'startTimeStamp: kotlin.Long declared in foo.bar.State.SnapshotMutable.update' type=kotlin.Long origin=null
+                  CALL 'public final fun <set-totalDistanceInMiles> (<set-?>: kotlin.Float): kotlin.Unit declared in foo.bar.State.SnapshotMutable' type=kotlin.Unit origin=null
+                    ARG <this>: GET_VAR '<this>: foo.bar.State.SnapshotMutable declared in foo.bar.State.SnapshotMutable.update' type=foo.bar.State.SnapshotMutable origin=null
+                    ARG <set-?>: GET_VAR 'totalDistanceInMiles: kotlin.Float declared in foo.bar.State.SnapshotMutable.update' type=kotlin.Float origin=null
+                  CALL 'public final fun <set-stepsPerSecond> (<set-?>: kotlin.Double): kotlin.Unit declared in foo.bar.State.SnapshotMutable' type=kotlin.Unit origin=null
+                    ARG <this>: GET_VAR '<this>: foo.bar.State.SnapshotMutable declared in foo.bar.State.SnapshotMutable.update' type=foo.bar.State.SnapshotMutable origin=null
+                    ARG <set-?>: GET_VAR 'stepsPerSecond: kotlin.Double declared in foo.bar.State.SnapshotMutable.update' type=kotlin.Double origin=null
+                  RETURN type=kotlin.Nothing from='local final fun <anonymous> (): kotlin.Unit declared in foo.bar.State.SnapshotMutable.update'
+                    GET_OBJECT 'CLASS IR_EXTERNAL_DECLARATION_STUB OBJECT name:Unit modality:FINAL visibility:public superTypes:[kotlin.Any]' type=kotlin.Unit
           RETURN type=kotlin.Nothing from='public final fun update (activity: kotlin.String, stepCount: kotlin.Int, startTimeStamp: kotlin.Long, totalDistanceInMiles: kotlin.Float, stepsPerSecond: kotlin.Double): foo.bar.State.SnapshotMutable declared in foo.bar.State.SnapshotMutable'
             GET_VAR '<this>: foo.bar.State.SnapshotMutable declared in foo.bar.State.SnapshotMutable.update' type=foo.bar.State.SnapshotMutable origin=null
       PROPERTY GENERATED[com.tunjid.snapshottable.Snapshottable.Keys.SnapshotMutable] name:activity visibility:public modality:FINAL [var]
