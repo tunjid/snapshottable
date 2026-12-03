@@ -5,6 +5,7 @@ plugins {
 android {
     namespace = "com.tunjid.snapshottable.macrobenchmark"
     compileSdk = libs.versions.androidCompileSdk.get().toInt()
+    compileSdkMinor = libs.versions.androidCompileSdkMinor.get().toInt()
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
