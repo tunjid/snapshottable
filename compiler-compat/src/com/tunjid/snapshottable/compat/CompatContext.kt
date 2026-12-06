@@ -1,12 +1,17 @@
 package com.tunjid.snapshottable.compat
 
 import java.util.ServiceLoader
+import kotlin.reflect.KClass
 import org.jetbrains.kotlin.GeneratedDeclarationKey
 import org.jetbrains.kotlin.backend.common.extensions.IrGenerationExtension
 import org.jetbrains.kotlin.compiler.plugin.CompilerPluginRegistrar
 import org.jetbrains.kotlin.descriptors.ClassKind
 import org.jetbrains.kotlin.descriptors.Modality
 import org.jetbrains.kotlin.descriptors.Visibility
+import org.jetbrains.kotlin.diagnostics.AbstractSourceElementPositioningStrategy
+import org.jetbrains.kotlin.diagnostics.DiagnosticFactory0DelegateProvider
+import org.jetbrains.kotlin.diagnostics.KtDiagnosticsContainer
+import org.jetbrains.kotlin.diagnostics.Severity
 import org.jetbrains.kotlin.fir.declarations.FirDeclarationStatus
 import org.jetbrains.kotlin.fir.declarations.FirFunction
 import org.jetbrains.kotlin.fir.declarations.FirProperty
@@ -23,6 +28,7 @@ import org.jetbrains.kotlin.fir.types.ConeKotlinType
 import org.jetbrains.kotlin.fir.types.FirResolvedTypeRef
 import org.jetbrains.kotlin.fir.types.FirTypeRef
 import org.jetbrains.kotlin.ir.declarations.IrDeclarationOrigin
+import org.jetbrains.kotlin.ir.declarations.IrValueParameter
 import org.jetbrains.kotlin.name.Name
 
 /**
@@ -224,6 +230,44 @@ interface CompatContext {
         message = "IrDeclarationOrigin.LOCAL_FUNCTION_FOR_LAMBDA getter return type widened from IrDeclarationOriginImpl",
     )
     val localFunctionForLambdaOrigin: IrDeclarationOrigin
+
+    // ---- IR parameter queries ----
+
+    /**
+     * Wraps `org.jetbrains.kotlin.ir.util.hasDefaultValue`. Kotlin 2.5.0 added an optional
+     * lambda parameter to it, so the one-argument JVM method a plugin compiled against 2.4.x
+     * calls no longer exists, and the call throws `NoSuchMethodError` on a 2.5.0 compiler.
+     *
+     * Called from `ir/SnapshottableIrBodyGenerator.kt` (`generateUpdateFunction`, to find the
+     * `update` parameters that need a default value).
+     */
+    @CompatApi(
+        since = "2.5.0",
+        reason = CompatApi.Reason.ABI_CHANGE,
+        message = "IrValueParameter.hasDefaultValue gained an optional lambda parameter",
+    )
+    fun IrValueParameter.hasDefaultValueCompat(): Boolean
+
+    // ---- Diagnostics ----
+
+    /**
+     * Builds the delegate provider behind `error0`/`warning0` diagnostic declarations. Those
+     * helpers are inline, so their `DiagnosticFactory0DelegateProvider` constructor call is
+     * compiled into the plugin. Kotlin 2.5.20 dropped the `psiType: KClass<*>` parameter from
+     * that constructor, so the call throws `NoSuchMethodError` on a 2.5.20 compiler.
+     *
+     * Called from `fir/checkers/SnapshottableDiagnostics.kt` (`error0Compat`).
+     */
+    @CompatApi(
+        since = "2.5.20",
+        reason = CompatApi.Reason.ABI_CHANGE,
+        message = "DiagnosticFactory0DelegateProvider's constructor dropped its psiType parameter",
+    )
+    fun KtDiagnosticsContainer.diagnosticFactory0Compat(
+        severity: Severity,
+        positioningStrategy: AbstractSourceElementPositioningStrategy,
+        psiType: KClass<*>,
+    ): DiagnosticFactory0DelegateProvider
 
     // ---- Factory / ServiceLoader plumbing ----
 

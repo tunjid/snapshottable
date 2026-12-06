@@ -40,7 +40,6 @@ import org.jetbrains.kotlin.ir.expressions.impl.IrInstanceInitializerCallImpl
 import org.jetbrains.kotlin.ir.types.IrSimpleType
 import org.jetbrains.kotlin.ir.types.getClass
 import org.jetbrains.kotlin.ir.types.typeOrNull
-import org.jetbrains.kotlin.ir.util.hasDefaultValue
 import org.jetbrains.kotlin.ir.util.isFinalClass
 import org.jetbrains.kotlin.ir.util.nonDispatchParameters
 import org.jetbrains.kotlin.ir.util.primaryConstructor
@@ -135,7 +134,10 @@ class SnapshottableIrBodyGenerator(
         )
         return irBuilder.apply {
             function.parameters
-                .filter { it.kind == IrParameterKind.Regular && it.hasDefaultValue() }
+                .filter {
+                    it.kind == IrParameterKind.Regular &&
+                        with(compatContext) { it.hasDefaultValueCompat() }
+                }
                 .forEach { irValueParameter ->
                     irValueParameter.defaultValue = defaultValue(irValueParameter)
                 }
