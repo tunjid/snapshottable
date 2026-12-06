@@ -8,6 +8,7 @@ plugins {
 android {
     namespace = "com.tunjid.snapshottable.sample"
     compileSdk = libs.versions.androidCompileSdk.get().toInt()
+    compileSdkMinor = libs.versions.androidCompileSdkMinor.get().toInt()
 
     defaultConfig {
         applicationId = "com.tunjid.snapshottable.sample"
