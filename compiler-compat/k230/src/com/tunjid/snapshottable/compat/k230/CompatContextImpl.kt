@@ -1,12 +1,17 @@
 package com.tunjid.snapshottable.compat.k230
 
 import com.tunjid.snapshottable.compat.CompatContext
+import kotlin.reflect.KClass
 import org.jetbrains.kotlin.GeneratedDeclarationKey
 import org.jetbrains.kotlin.backend.common.extensions.IrGenerationExtension
 import org.jetbrains.kotlin.compiler.plugin.CompilerPluginRegistrar
 import org.jetbrains.kotlin.descriptors.ClassKind
 import org.jetbrains.kotlin.descriptors.Modality
 import org.jetbrains.kotlin.descriptors.Visibility
+import org.jetbrains.kotlin.diagnostics.AbstractSourceElementPositioningStrategy
+import org.jetbrains.kotlin.diagnostics.DiagnosticFactory0DelegateProvider
+import org.jetbrains.kotlin.diagnostics.KtDiagnosticsContainer
+import org.jetbrains.kotlin.diagnostics.Severity
 import org.jetbrains.kotlin.fir.copy
 import org.jetbrains.kotlin.fir.declarations.FirDeclarationStatus
 import org.jetbrains.kotlin.fir.declarations.FirFunction
@@ -35,6 +40,8 @@ import org.jetbrains.kotlin.fir.types.ConeKotlinType
 import org.jetbrains.kotlin.fir.types.FirResolvedTypeRef
 import org.jetbrains.kotlin.fir.types.FirTypeRef
 import org.jetbrains.kotlin.ir.declarations.IrDeclarationOrigin
+import org.jetbrains.kotlin.ir.declarations.IrValueParameter
+import org.jetbrains.kotlin.ir.util.hasDefaultValue
 import org.jetbrains.kotlin.name.Name
 
 public open class CompatContextImpl : CompatContext {
@@ -147,6 +154,17 @@ public open class CompatContextImpl : CompatContext {
     // Compiled against kotlin-compiler:2.3.0, where the getter returns IrDeclarationOriginImpl.
     override val localFunctionForLambdaOrigin: IrDeclarationOrigin
         get() = IrDeclarationOrigin.LOCAL_FUNCTION_FOR_LAMBDA
+
+    // Compiled against kotlin-compiler:2.3.0, where hasDefaultValue takes only the receiver.
+    override fun IrValueParameter.hasDefaultValueCompat(): Boolean = hasDefaultValue()
+
+    // Compiled against kotlin-compiler:2.3.0, where the constructor still takes psiType.
+    override fun KtDiagnosticsContainer.diagnosticFactory0Compat(
+        severity: Severity,
+        positioningStrategy: AbstractSourceElementPositioningStrategy,
+        psiType: KClass<*>,
+    ): DiagnosticFactory0DelegateProvider =
+        DiagnosticFactory0DelegateProvider(severity, positioningStrategy, psiType, this)
 
     public class Factory : CompatContext.Factory {
         override val minVersion: String = "2.3.0"

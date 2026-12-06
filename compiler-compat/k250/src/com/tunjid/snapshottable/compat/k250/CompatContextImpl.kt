@@ -6,6 +6,8 @@ import org.jetbrains.kotlin.descriptors.Modality
 import org.jetbrains.kotlin.descriptors.Visibility
 import org.jetbrains.kotlin.fir.copy as copyDeclarationNative
 import org.jetbrains.kotlin.fir.declarations.FirDeclarationStatus
+import org.jetbrains.kotlin.ir.declarations.IrValueParameter
+import org.jetbrains.kotlin.ir.util.hasDefaultValue
 
 public open class CompatContextImpl : CompatContext by DelegateType() {
 
@@ -20,6 +22,10 @@ public open class CompatContextImpl : CompatContext by DelegateType() {
         visibility = visibility,
         modality = modality,
     )
+
+    // hasDefaultValue gained an optional lambda parameter in 2.5.0. Recompiling here calls the
+    // new two-argument method through its $default bridge.
+    override fun IrValueParameter.hasDefaultValueCompat(): Boolean = hasDefaultValue()
 
     public class Factory : CompatContext.Factory {
         override val minVersion: String = "2.5.0"

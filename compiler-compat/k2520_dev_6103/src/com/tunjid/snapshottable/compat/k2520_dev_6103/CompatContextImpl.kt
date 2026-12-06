@@ -2,6 +2,11 @@ package com.tunjid.snapshottable.compat.k2520_dev_6103
 
 import com.tunjid.snapshottable.compat.CompatContext
 import com.tunjid.snapshottable.compat.k250.CompatContextImpl as DelegateType
+import kotlin.reflect.KClass
+import org.jetbrains.kotlin.diagnostics.AbstractSourceElementPositioningStrategy
+import org.jetbrains.kotlin.diagnostics.DiagnosticFactory0DelegateProvider
+import org.jetbrains.kotlin.diagnostics.KtDiagnosticsContainer
+import org.jetbrains.kotlin.diagnostics.Severity
 import org.jetbrains.kotlin.fir.extensions.FirExtension
 import org.jetbrains.kotlin.fir.resolve.ScopeSession
 import org.jetbrains.kotlin.fir.resolve.SupertypeSupplier
@@ -42,6 +47,15 @@ public open class CompatContextImpl : CompatContext by DelegateType() {
         )
         return transformer.transformTypeRef(typeRef, configuration)
     }
+
+    // DiagnosticFactory0DelegateProvider's constructor dropped its psiType parameter in the
+    // 2.5.20 dev cycle. The diagnostic's PSI type is no longer recorded on the factory.
+    override fun KtDiagnosticsContainer.diagnosticFactory0Compat(
+        severity: Severity,
+        positioningStrategy: AbstractSourceElementPositioningStrategy,
+        psiType: KClass<*>,
+    ): DiagnosticFactory0DelegateProvider =
+        DiagnosticFactory0DelegateProvider(severity, positioningStrategy, this)
 
     public class Factory : CompatContext.Factory {
         override val minVersion: String = "2.5.20-dev-6103"
